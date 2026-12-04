@@ -54,13 +54,18 @@ async function main() {
   const schemaPath = path.resolve(process.cwd(), 'db', 'schema.sql');
   const schemaSql = fs.readFileSync(schemaPath, 'utf8');
 
-  const statements = schemaSql
-    .split(/;\s*\n/)
+  const cleanedSql = schemaSql
+    .split(/\r?\n/)
+    .filter((line) => !line.trim().startsWith('--'))
+    .join('\n');
+
+  const statements = cleanedSql
+    .split(';')
     .map((s) => s.trim())
-    .filter((s) => s.length > 0 && !s.startsWith('--'));
+    .filter((s) => s.length > 0);
 
   for (const stmt of statements) {
-    await sql.query(stmt);
+    await sql(stmt);
   }
   console.log('Schema applied successfully.');
 
@@ -87,7 +92,7 @@ async function main() {
     ['section3', 'math-modeling-01', 'section', 'Section 03', 'Differential Equations & Calculus in ML', './sections/section3.html', null, null, 3, true, false],
     ['section4', 'math-modeling-01', 'section', 'Section 04', 'Linear Algebra Meets Simulation & ML', './sections/section4.html', null, null, 4, true, false],
     ['lab-suspension', 'math-modeling-01', 'lab', 'Lab 01', 'Quarter-Car Suspension Benchmark', './labs/suspension-lab/section.html', './labs/suspension-lab/lab.css', './labs/suspension-lab/standalone.html', 5, true, false],
-    ['lab-capstone', 'math-modeling-01', 'lab', 'Lab 02', 'Lab 02: Final Capstone Simulation', null, null, null, 6, true, true]
+    ['vision-lab', 'math-modeling-01', 'lab', 'Lab 02', 'Dashcam Vision Recovery & Edge Compression', './labs/vision-lab/section.html', './labs/vision-lab/lab.css', './labs/vision-lab/standalone.html', 6, true, false]
   ];
 
   for (const m of modules) {
@@ -113,25 +118,31 @@ async function main() {
     ON CONFLICT (group_id, course_id) DO NOTHING
   `;
 
-  // Seed Admin User
-  const adminUser = (process.env.ADMIN_USERNAME || 'admin').toLowerCase();
-  const adminPass = process.env.ADMIN_PASSWORD || 'NumeriAdmin2026!';
-  const { hashHex, saltHex } = await hashPassword(adminPass);
+  // Seed Admin User (requires ADMIN_PASSWORD in .env.local — never hardcode!)
+const adminUser = (process.env.ADMIN_USERNAME || 'admin').toLowerCase();
+const adminPass = process.env.ADMIN_PASSWORD;
+if (!adminPass) {
+  throw new Error('Missing ADMIN_PASSWORD in .env.local');
+}
+const { hashHex, saltHex } = await hashPassword(adminPass);
 
-  const adminRows = await sql`
-    INSERT INTO users (
-      full_name, college_email, personal_email, contact_phone,
-      program, discipline, enrollment_year, graduation_year,
-      username, username_display, password_hash, password_salt, role
-    )
-    VALUES (
-      'Workshop Administrator', 'admin@numeriml.org', 'admin@numeriml.org', NULL,
-      'Others', 'Others', 2024, 2026,
-      ${adminUser}, ${adminUser}, ${hashHex}, ${saltHex}, 'admin'
-    )
-    ON CONFLICT (username) DO NOTHING
-    RETURNING id
-  `;
+const adminRows = await sql`
+  INSERT INTO users (
+    full_name, college_email, personal_email, contact_phone,
+    program, discipline, enrollment_year, graduation_year,
+    username, username_display, password_hash, password_salt, role
+  )
+  VALUES (
+    'Workshop Administrator', 'admin@numeriml.org', 'admin@numeriml.org', NULL,
+    'Others', 'Others', 2024, 2026,
+    ${adminUser}, ${adminUser}, ${hashHex}, ${saltHex}, 'admin'
+  )
+  ON CONFLICT (username) DO UPDATE SET
+    password_hash = EXCLUDED.password_hash,
+    password_salt = EXCLUDED.password_salt,
+    role = 'admin'
+  RETURNING id
+`;
 
   if (adminRows.length > 0) {
     await sql`

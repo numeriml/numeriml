@@ -90,9 +90,12 @@
 
     <!-- TAB 4: LEADERBOARDS & REVIEWS -->
     <section class="card panel" id="panel-reviews">
-      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1rem;">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1rem;flex-wrap:wrap;gap:0.5rem;">
         <h2>Course Reviews &amp; Leaderboard Moderation</h2>
-        <button type="button" class="btn" id="r-clear-lb" style="border-color:#d93025;color:#d93025;">Clear All Course Leaderboards</button>
+        <div style="display:flex;gap:0.5rem;">
+          <button type="button" class="btn btn-primary" id="r-csv">Export Reviews CSV</button>
+          <button type="button" class="btn" id="r-clear-lb" style="border-color:#d93025;color:#d93025;">Clear All Course Leaderboards</button>
+        </div>
       </div>
       <div id="r-summary" style="margin-bottom:0.85rem;font-weight:700;color:#1a73e8;"></div>
       <table>
@@ -104,6 +107,7 @@
 
   <script type="module">
     let allStudents = [];
+    let allReviews = [];
 
     document.querySelectorAll('.tab-btn').forEach((btn) => {
       btn.addEventListener('click', () => {
@@ -191,6 +195,7 @@
     async function loadReviews() {
       const res = await fetch('/api/admin/reviews');
       const { reviews } = await res.json();
+      allReviews = reviews;
       const avg = reviews.length ? (reviews.reduce((a, r) => a + r.rating, 0) / reviews.length).toFixed(2) : '0.00';
       document.getElementById('r-summary').textContent = `Total Reviews: ${reviews.length} • Average Rating: ★ ${avg} / 5`;
       document.getElementById('r-tbody').innerHTML = reviews.map((r) => `
@@ -242,6 +247,15 @@
       const a = document.createElement('a');
       a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv' }));
       a.download = 'numeriml-students.csv';
+      a.click();
+    });
+
+    document.getElementById('r-csv').addEventListener('click', () => {
+      const cols = ['full_name', 'username_display', 'program', 'discipline', 'rating', 'feedback', 'created_at'];
+      const csv = [cols.join(','), ...allReviews.map((r) => cols.map((c) => `"${String(r[c] ?? '').replace(/"/g, '""')}"`).join(','))].join('\n');
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv' }));
+      a.download = 'numeriml-reviews.csv';
       a.click();
     });
 

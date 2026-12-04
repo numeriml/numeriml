@@ -1,0 +1,35 @@
+<!-- ==================== LAB 02 SLIDE 1: INTRO ==================== -->
+<section class="slide slide--section" id="lab2-slide-01" style="background: linear-gradient(135deg, #0f4c81 0%, #174ea6 100%);">
+  <div class="section-cover-inner">
+    <div class="section-num-bg" aria-hidden="true">LAB 02</div>
+    <span class="eyebrow" id="lab2-s01-eyebrow">HANDS-ON LAB 02 • VISION &amp; COMPRESSION</span>
+    <h1 class="slide-title" id="lab2-s01-title">Dashcam Vision Recovery &amp; Edge Compression</h1>
+    <p class="section-subtitle" id="lab2-s01-subtitle">
+      Combine 2D Rotation Matrices, Chained Convolution Kernels, and Truncated SVD to recover tilted, noisy dashcam frames.
+    </p>
+  </div>
+</section>
+
+<!-- ==================== LAB 02 SLIDE 2: INTERACTIVE WORKBENCH ==================== -->
+<section class="slide" id="lab2-slide-02" data-sim="./labs/vision-lab/vision-lab.js" style="padding: 1.4rem 2.2rem 3.4rem;">
+  <div id="lab2-sim-slide-02" style="width:100%;height:100%;min-height:0;"></div>
+</section>
+
+<!-- ==================== LAB 02 SLIDE 3: KEY TAKEAWAYS ==================== -->
+<section class="slide" id="lab2-slide-03">
+  <header class="slide-header">
+    <span class="eyebrow" id="lab2-s03-eyebrow">LAB 02 • KEY TAKEAWAYS</span>
+    <h2 class="slide-title" id="lab2-s03-title">Why Alignment + Convolution + SVD Work Together</h2>
+  </header>
+  <div class="slide-body" style="gap: 0.85rem;">
+    <div class="card-white fragment" id="lab2-s03-c1" data-order="1" style="padding:1rem 1.2rem;border-left:5px solid #1a73e8;">
+      <strong>1. Rotation First:</strong> Tilted edges spread energy across many singular values. Leveling the frame restores horizontal/vertical structure and collapses rank!
+    </div>
+    <div class="card-white fragment" id="lab2-s03-c2" data-order="2" style="padding:1rem 1.2rem;border-left:5px solid #e37400;">
+      <strong>2. Denoise Before Sharpen:</strong> Chaining two small <code>3×3</code> kernels (18 params) beats one <code>7×7</code> kernel (49 params)—the core insight behind VGGNet.
+    </div>
+    <div class="card-white fragment" id="lab2-s03-c3" data-order="3" style="padding:1rem 1.2rem;border-left:5px solid #188038;">
+      <strong>3. Low-Rank Edge Upload:</strong> Once aligned and denoised, keeping just the top $k$ singular values cuts 4G upload bandwidth by <strong>80%+</strong>.
+    </div>
+  </div>
+</section>

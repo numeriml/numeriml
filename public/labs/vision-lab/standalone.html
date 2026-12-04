@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lab 02: Dashcam Vision Recovery &amp; Edge Compression</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@500;700&family=Roboto+Mono:wght@400;500;700&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../../css/config.css" />
+  <link rel="stylesheet" href="./lab.css" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg-slide, #ffffff);
+      color: var(--text-primary, #202124);
+      font-family: var(--font-body, 'Roboto', sans-serif);
+      height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+    .course-header {
+      padding: 0.65rem 1.5rem;
+      border-bottom: 1px solid var(--border-color, #dadce0);
+      background: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-family: var(--font-display, 'DM Sans', sans-serif);
+      font-weight: 700;
+      font-size: 1rem;
+      flex-shrink: 0;
+    }
+    .course-main {
+      flex: 1;
+      min-height: 0;
+      padding: 0.85rem 1.25rem;
+    }
+  </style>
+</head>
+<body>
+  <header class="course-header">
+    <span>NumeriML • Lab 02: Dashcam Vision Recovery &amp; Edge Compression</span>
+    <a href="../../" style="font-size:0.86rem;color:#1a73e8;text-decoration:none;font-weight:700;">← Back to Courses</a>
+  </header>
+  <main class="course-main" id="standalone-lab2-root"></main>
+  <script type="module" src="/js/back-fab.js"></script>
+  <script type="module">
+    import { mount } from './vision-lab.js';
+    const params = new URLSearchParams(window.location.search);
+    const courseId = params.get('course') || 'math-modeling-01';
+    const labId = params.get('lab') || 'vision-lab';
+
+    mount(document.getElementById('standalone-lab2-root'), {
+      onComplete: async (report) => {
+        try {
+          const res = await fetch('/api/labs/submit', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              courseId,
+              labId,
+              score: report.score,
+              passed: report.passed,
+              totalBenchmarks: report.totalScenarios,
+              metrics: report.solutions
+            })
+          });
+          if (res.ok) {
+            const toast = document.createElement('div');
+            toast.style.cssText = 'position:fixed;bottom:20px;right:20px;z-index:9999;background:#e6f4ea;color:#137333;border:1px solid #a8dab5;padding:10px 16px;border-radius:10px;font-weight:700;box-shadow:0 4px 12px rgba(0,0,0,0.12);';
+            toast.textContent = 'Lab 02 Score uploaded to Leaderboard!';
+            document.body.appendChild(toast);
+            setTimeout(() => toast.remove(), 3000);
+          }
+        } catch (err) {
+          console.error('Lab 02 upload failed:', err);
+        }
+      }
+    });
+  </script>
+</body>
+</html>

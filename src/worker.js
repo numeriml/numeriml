@@ -276,9 +276,10 @@ export default {
 
         if (pathname === '/api/labs/submit' && request.method === 'POST') {
           const { courseId = 'math-modeling-01', labId = 'lab-suspension', score, passed, totalBenchmarks, metrics = {} } = await request.json();
+          const normLabId = labId === 'suspension-lab' ? 'lab-suspension' : labId === 'vision-lab-02' ? 'vision-lab' : labId;
           await sql`
             INSERT INTO lab_submissions (user_id, course_id, lab_id, score, passed_count, total_benchmarks, metrics_json)
-            VALUES (${user.id}, ${courseId}, ${labId}, ${Number(score)}, ${Number(passed)}, ${Number(totalBenchmarks)}, ${JSON.stringify(metrics)}::jsonb)
+            VALUES (${user.id}, ${courseId}, ${normLabId}, ${Number(score)}, ${Number(passed)}, ${Number(totalBenchmarks)}, ${JSON.stringify(metrics)}::jsonb)
           `;
           return json({ ok: true });
         }
@@ -470,7 +471,7 @@ export default {
     }
 
     // 2. Protected Static Asset Gating
-    const isHtmlPage = pathname === '/course.html' || pathname === '/course-overview.html' || pathname === '/admin.html';
+    const isHtmlPage = pathname === '/course.html' || pathname === '/course-overview.html' || pathname === '/admin.html' || pathname.endsWith('/standalone.html');
     const isProtectedAsset =
       isHtmlPage ||
       pathname.startsWith('/sections/') ||

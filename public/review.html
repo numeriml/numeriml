@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Course Review — NumeriML</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@500;700&family=Roboto+Mono:wght@400;500;700&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./css/config.css" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { background: #f8f9fa; color: #202124; font-family: var(--font-body, 'Roboto', sans-serif); line-height: 1.5; }
+    .top-nav { background: #ffffff; border-bottom: 1px solid #dadce0; padding: 0.85rem 2rem; display: flex; justify-content: space-between; align-items: center; }
+    .brand { font-family: var(--font-display, 'DM Sans', sans-serif); font-weight: 700; font-size: 1.3rem; color: #202124; text-decoration: none; }
+    .container { max-width: 760px; margin: 2rem auto; padding: 0 1.25rem; }
+    .card { background: #ffffff; border: 1px solid #dadce0; border-radius: 14px; padding: 1.5rem 1.75rem; display: flex; flex-direction: column; gap: 1.1rem; }
+    .cat-row { display: flex; justify-content: space-between; align-items: center; padding: 0.75rem 1rem; background: #f8f9fa; border: 1px solid #e8eaed; border-radius: 10px; flex-wrap: wrap; gap: 0.5rem; }
+    .stars { display: flex; gap: 0.3rem; font-size: 1.6rem; cursor: pointer; user-select: none; }
+    .star { color: #dadce0; }
+    .star.on { color: #fbbc04; }
+    .btn { padding: 0.65rem 1.2rem; border-radius: 8px; border: none; background: #1a73e8; color: #ffffff; font-family: var(--font-display, sans-serif); font-weight: 700; font-size: 1rem; cursor: pointer; }
+  </style>
+</head>
+<body>
+  <header class="top-nav">
+    <a id="back-link" href="./course-overview.html?course=math-modeling-01" class="brand">← Back to Course Hub</a>
+    <span style="font-size:0.9rem;color:#5f6368;font-weight:600;">Course Feedback</span>
+  </header>
+
+  <main class="container">
+    <form class="card" id="rev-form">
+      <div>
+        <h1 style="font-family:var(--font-display,sans-serif);font-size:1.55rem;margin-bottom:0.25rem;">Workshop Review</h1>
+        <p style="color:#5f6368;font-size:0.92rem;">Rate each category and provide a mandatory written description.</p>
+      </div>
+
+      <div class="cat-row">
+        <strong>1. Course Content &amp; Clarity</strong>
+        <div class="stars" data-cat="content">
+          <span class="star" data-v="1">★</span><span class="star" data-v="2">★</span><span class="star" data-v="3">★</span><span class="star" data-v="4">★</span><span class="star" data-v="5">★</span>
+        </div>
+      </div>
+
+      <div class="cat-row">
+        <strong>2. Interactive Labs &amp; Simulations</strong>
+        <div class="stars" data-cat="labs">
+          <span class="star" data-v="1">★</span><span class="star" data-v="2">★</span><span class="star" data-v="3">★</span><span class="star" data-v="4">★</span><span class="star" data-v="5">★</span>
+        </div>
+      </div>
+
+      <div class="cat-row">
+        <strong>3. Instructor &amp; Delivery</strong>
+        <div class="stars" data-cat="delivery">
+          <span class="star" data-v="1">★</span><span class="star" data-v="2">★</span><span class="star" data-v="3">★</span><span class="star" data-v="4">★</span><span class="star" data-v="5">★</span>
+        </div>
+      </div>
+
+      <div class="cat-row" style="background:#e8f0fe;border-color:#aecbfa;">
+        <strong style="color:#174ea6;">Final Overall Rating *</strong>
+        <div class="stars" data-cat="overall">
+          <span class="star" data-v="1">★</span><span class="star" data-v="2">★</span><span class="star" data-v="3">★</span><span class="star" data-v="4">★</span><span class="star" data-v="5">★</span>
+        </div>
+      </div>
+
+      <div>
+        <label for="rev-desc" style="display:block;font-weight:700;font-size:0.9rem;margin-bottom:0.35rem;">Written Description (Mandatory) *</label>
+        <textarea id="rev-desc" rows="4" required placeholder="Share what you learned, what worked well, and what could be improved..." style="width:100%;padding:0.7rem;border:1px solid #dadce0;border-radius:8px;font-family:inherit;font-size:0.95rem;"></textarea>
+      </div>
+
+      <div style="display:flex;align-items:center;gap:0.85rem;">
+        <button type="submit" class="btn">Submit Review</button>
+        <span id="rev-status" style="font-size:0.9rem;font-weight:600;"></span>
+      </div>
+    </form>
+  </main>
+
+  <script type="module">
+    const courseId = new URLSearchParams(window.location.search).get('course') || 'math-modeling-01';
+    document.getElementById('back-link').href = `./course-overview.html?course=${encodeURIComponent(courseId)}`;
+
+    const ratings = { content: 0, labs: 0, delivery: 0, overall: 0 };
+    function paintCat(cat, val) {
+      ratings[cat] = val;
+      const group = document.querySelector(`.stars[data-cat="${cat}"]`);
+      if (group) group.querySelectorAll('.star').forEach((x) => x.classList.toggle('on', Number(x.dataset.v) <= val));
+    }
+    document.querySelectorAll('.stars').forEach((group) => {
+      const cat = group.dataset.cat;
+      group.querySelectorAll('.star').forEach((s) => {
+        s.addEventListener('click', () => paintCat(cat, Number(s.dataset.v)));
+      });
+    });
+
+    fetch(`/api/courses/${encodeURIComponent(courseId)}`).then((r) => r.ok ? r.json() : null).then((data) => {
+      if (!data || !data.myReview) return;
+      paintCat('overall', data.myReview.rating);
+      const m = data.myReview.feedback.match(/^\[Content:\s*(\d+|-)\/5\s*\|\s*Labs:\s*(\d+|-)\/5\s*\|\s*Delivery:\s*(\d+|-)\/5\]\s*(.*)$/s);
+      if (m) {
+        if (m[1] !== '-') paintCat('content', Number(m[1]));
+        if (m[2] !== '-') paintCat('labs', Number(m[2]));
+        if (m[3] !== '-') paintCat('delivery', Number(m[3]));
+        document.getElementById('rev-desc').value = m[4];
+      } else {
+        document.getElementById('rev-desc').value = data.myReview.feedback;
+      }
+      document.querySelector('#rev-form button[type="submit"]').textContent = 'Update Review';
+    });
+
+    document.getElementById('rev-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const status = document.getElementById('rev-status');
+      const desc = document.getElementById('rev-desc').value.trim();
+      if (!ratings.overall || !desc) {
+        status.style.color = '#d93025';
+        status.textContent = 'Please select a Final Overall Rating and write a description.';
+        return;
+      }
+      const fullFeedback = `[Content: ${ratings.content || '-'}/5 | Labs: ${ratings.labs || '-'}/5 | Delivery: ${ratings.delivery || '-'}/5] ${desc}`;
+      const res = await fetch('/api/reviews', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ courseId, rating: ratings.overall, feedback: fullFeedback })
+      });
+      if (res.ok) {
+        status.style.color = '#188038';
+        status.textContent = 'Review submitted! Redirecting...';
+        setTimeout(() => { window.location.href = `./course-overview.html?course=${encodeURIComponent(courseId)}`; }, 800);
+      } else {
+        const d = await res.json();
+        status.style.color = '#d93025';
+        status.textContent = d.error || 'Failed to submit review.';
+      }
+    });
+  </script>
+</body>
+</html>

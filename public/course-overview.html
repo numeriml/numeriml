@@ -89,22 +89,24 @@
       </div>
     </section>
 
-    <!-- 5-Star Course Feedback -->
-    <section class="card" id="review-section">
-      <h2 style="font-family:var(--font-display,sans-serif);font-size:1.25rem;margin-bottom:0.3rem;">5-Star Course Review (Unlocks Final Lab)</h2>
-      <p style="font-size:0.9rem;color:#5f6368;margin-bottom:0.75rem;">Share your workshop feedback to unlock the final capstone lab.</p>
-      <div class="stars" id="star-picker">
-        <span class="star" data-v="1">★</span>
-        <span class="star" data-v="2">★</span>
-        <span class="star" data-v="3">★</span>
-        <span class="star" data-v="4">★</span>
-        <span class="star" data-v="5">★</span>
+    <!-- Submit Experiment Result (Paste JSON) -->
+    <section class="card">
+      <h2 style="font-family:var(--font-display,sans-serif);font-size:1.25rem;margin-bottom:0.3rem;">Log Experiment Result (Paste Lab JSON)</h2>
+      <p style="font-size:0.88rem;color:#5f6368;margin-bottom:0.55rem;">Copied a result JSON from a lab? Paste it below to log your score to the leaderboard.</p>
+      <div style="display:flex;gap:0.6rem;flex-wrap:wrap;align-items:flex-start;">
+        <textarea id="json-paste" rows="2" placeholder='{"labId":"suspension-lab","score":97,"passed":4,"total":4,...}' style="flex:1;min-width:260px;padding:0.55rem;border:1px solid #dadce0;border-radius:8px;font-family:var(--font-mono,monospace);font-size:0.82rem;"></textarea>
+        <button type="button" class="btn btn-primary" id="json-submit-btn">Submit Result</button>
       </div>
-      <textarea id="rev-text" rows="3" placeholder="What did you learn or enjoy most?" style="width:100%;margin:0.65rem 0;padding:0.65rem;border:1px solid #dadce0;border-radius:8px;font-family:inherit;font-size:0.95rem;"></textarea>
-      <div style="display:flex;align-items:center;gap:0.8rem;">
-        <button type="button" class="btn btn-primary" id="rev-submit">Submit Review &amp; Unlock Final Lab</button>
-        <span id="rev-msg" style="font-size:0.88rem;font-weight:600;"></span>
+      <div id="json-msg" style="font-size:0.86rem;font-weight:600;margin-top:0.35rem;"></div>
+    </section>
+
+    <!-- Course Review Link -->
+    <section class="card" id="review-section" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem;">
+      <div>
+        <h2 style="font-family:var(--font-display,sans-serif);font-size:1.25rem;margin-bottom:0.2rem;">Course Review</h2>
+        <p id="rev-summary-text" style="font-size:0.9rem;color:#5f6368;">Rate Course Content, Interactive Labs, and Instructor Delivery.</p>
       </div>
+      <a id="open-review-btn" href="./review.html?course=math-modeling-01" class="btn btn-primary">Write Course Review →</a>
     </section>
   </main>
 
@@ -136,25 +138,28 @@
       document.getElementById('co-rating').textContent = `★ ${avgRating.toFixed(1)} (${reviewCount} reviews)`;
       document.getElementById('co-launch-btn').href = `./course.html?course=${encodeURIComponent(courseId)}`;
 
-      // Render modules
+      // Render modules (no review lock on Lab 02)
       const modHost = document.getElementById('co-modules');
       modHost.innerHTML = modules.map((m) => {
-        const locked = m.requires_review && !hasReviewed && user.role !== 'admin';
         const href = m.module_type === 'lab' && m.standalone_path
           ? `${m.standalone_path}?course=${encodeURIComponent(courseId)}&lab=${encodeURIComponent(m.id)}`
           : `./course.html?course=${encodeURIComponent(courseId)}&section=${encodeURIComponent(m.id)}`;
         return `
-          <div class="mod-row ${locked ? 'locked' : ''}">
+          <div class="mod-row">
             <div>
               <span class="badge ${m.module_type === 'lab' ? 'badge-green' : ''}">${m.code_label}</span>
               <strong style="margin-left:0.5rem;">${m.title}</strong>
             </div>
-            ${locked
-              ? '<span class="badge badge-amber">Locked — Complete 5-Star Review below to unlock</span>'
-              : `<a href="${href}" class="btn btn-primary" style="padding:0.4rem 0.85rem;">${m.module_type === 'lab' ? 'Open Lab →' : 'Open Slides →'}</a>`}
+            <a href="${href}" class="btn btn-primary" style="padding:0.4rem 0.85rem;">${m.module_type === 'lab' ? 'Open Lab →' : 'Open Slides →'}</a>
           </div>
         `;
       }).join('');
+      const revBtn = document.getElementById('open-review-btn');
+      revBtn.href = `./review.html?course=${encodeURIComponent(courseId)}`;
+      if (myReview) {
+        document.getElementById('rev-summary-text').innerHTML = `<strong>Your Review: ★ ${myReview.rating}/5</strong> — ${myReview.feedback}`;
+        revBtn.textContent = 'Edit Review →';
+      }
 
       // Leaderboard tabs
       const labs = modules.filter((m) => m.module_type === 'lab');
@@ -170,12 +175,6 @@
           loadLeaderboard();
         });
       });
-
-      if (myReview) {
-        selectedRating = myReview.rating;
-        paintStars(selectedRating);
-        document.getElementById('rev-text').value = myReview.feedback;
-      }
 
       loadLeaderboard();
     }
@@ -203,28 +202,33 @@
       }).join('');
     }
 
-    function paintStars(n) {
-      document.querySelectorAll('#star-picker .star').forEach((s) => {
-        s.classList.toggle('on', Number(s.dataset.v) <= n);
-      });
-    }
-    document.querySelectorAll('#star-picker .star').forEach((s) => {
-      s.addEventListener('click', () => { selectedRating = Number(s.dataset.v); paintStars(selectedRating); });
-    });
-
-    document.getElementById('rev-submit').addEventListener('click', async () => {
-      const feedback = document.getElementById('rev-text').value.trim();
-      const msg = document.getElementById('rev-msg');
-      if (!selectedRating || !feedback) { msg.style.color = '#d93025'; msg.textContent = 'Please select 1–5 stars and write feedback.'; return; }
-      const res = await fetch('/api/reviews', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ courseId, rating: selectedRating, feedback })
-      });
-      if (res.ok) {
-        msg.style.color = '#188038';
-        msg.textContent = 'Review saved! Final lab unlocked.';
-        loadHub();
+    document.getElementById('json-submit-btn').addEventListener('click', async () => {
+      const msg = document.getElementById('json-msg');
+      try {
+        const parsed = JSON.parse(document.getElementById('json-paste').value.trim());
+        const res = await fetch('/api/labs/submit', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            courseId,
+            labId: parsed.labId || 'lab-suspension',
+            score: parsed.score ?? 0,
+            passed: parsed.passed ?? parsed.passedCount ?? 0,
+            totalBenchmarks: parsed.total ?? parsed.totalScenarios ?? 4,
+            metrics: parsed.params || parsed.solutions || parsed
+          })
+        });
+        if (res.ok) {
+          msg.style.color = '#188038';
+          msg.textContent = 'Result logged to Leaderboard!';
+          loadLeaderboard();
+        } else {
+          msg.style.color = '#d93025';
+          msg.textContent = 'Failed to submit result.';
+        }
+      } catch (_) {
+        msg.style.color = '#d93025';
+        msg.textContent = 'Invalid JSON. Please paste the exact JSON copied from the lab.';
       }
     });
 
