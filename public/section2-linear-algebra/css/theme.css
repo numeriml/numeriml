@@ -1,0 +1,186 @@
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  width: 100%;
+  height: 100%;
+  background-color: var(--bg-slide);
+  color: var(--text-primary);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.45;
+  -webkit-font-smoothing: antialiased;
+  overflow: hidden;
+}
+
+h1, h2 {
+  font-family: var(--font-display);
+  font-size: var(--fs-title);
+  color: var(--text-primary);
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+}
+
+h3 {
+  font-family: var(--font-display);
+  font-size: var(--fs-subtitle);
+  color: var(--text-primary);
+  letter-spacing: -0.01em;
+  line-height: 1.2;
+}
+
+p, li {
+  font-size: var(--fs-main);
+  color: var(--text-secondary);
+}
+
+strong {
+  color: var(--text-primary);
+  font-weight: 600;
+}
+
+.mono {
+  font-family: var(--font-mono);
+}
+
+.eyebrow {
+  font-family: var(--font-display);
+  font-size: var(--fs-notes);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent-primary);
+}
+
+/* Surfaces & Cards */
+.card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  border-radius: var(--card-radius);
+  padding: var(--card-pad);
+  box-shadow: 0 1px 3px rgba(60, 64, 67, 0.12), 0 1px 2px rgba(60, 64, 67, 0.08);
+}
+
+.card-white {
+  background: var(--bg-slide);
+  border: 1px solid var(--border-color);
+  border-radius: var(--card-radius);
+  padding: var(--card-pad);
+  box-shadow: 0 1px 3px rgba(60, 64, 67, 0.12), 0 1px 2px rgba(60, 64, 67, 0.08);
+}
+
+/* Badges / Pills */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.25rem 0.75rem;
+  border-radius: 999px;
+  font-size: var(--fs-notes);
+  font-weight: 600;
+  font-family: var(--font-display);
+  background: var(--bg-tint-blue);
+  color: var(--accent-primary);
+}
+
+.badge-green {
+  background: var(--bg-tint-green);
+  color: var(--accent-green);
+}
+
+.badge-amber {
+  background: var(--bg-tint-amber);
+  color: var(--accent-amber);
+}
+
+.badge-red {
+  background: var(--bg-tint-red);
+  color: var(--accent-red);
+}
+
+/* Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  padding: 0.4rem 0.85rem;
+  border-radius: 8px;
+  border: 1px solid var(--border-color);
+  background: var(--bg-slide);
+  color: var(--text-primary);
+  font-family: var(--font-display);
+  font-size: var(--fs-notes);
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.16s ease, border-color 0.16s ease;
+}
+
+.btn:hover {
+  background: var(--bg-surface);
+  border-color: #bdc1c6;
+}
+
+.btn.active, .btn-primary {
+  background: var(--accent-primary);
+  color: #ffffff;
+  border-color: var(--accent-primary);
+}
+
+.btn-primary:hover {
+  background: #1557b0;
+}
+
+/* Centered Equation Stage */
+.eq-stage {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  border-left: 4px solid var(--accent-primary);
+  border-radius: 10px;
+  padding: 0.55rem 1.4rem;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.2rem;
+  flex-shrink: 0;
+}
+
+.eq-stage .katex-display {
+  margin: 0.2rem 0;
+  font-size: calc(1em * var(--eq-scale));
+}
+
+.eq-stage .katex {
+  color: var(--text-primary);
+}
+
+.eq-annotation {
+  font-size: var(--fs-notes);
+  color: var(--text-secondary);
+}
+
+/* Image & Media Placeholders */
+.img-placeholder {
+  border: 1.5px dashed #bdc1c6;
+  background: #f1f3f4;
+  border-radius: 8px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  color: var(--text-secondary);
+  font-size: var(--fs-notes);
+  padding: 0.5rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

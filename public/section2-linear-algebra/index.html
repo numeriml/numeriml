@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Section 02: Linear Algebra — Systems, Scale &amp; Eigenvalues</title>
+
+  <!-- Google Presentation Typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@500;700&family=Roboto+Mono:wght@400;500;700&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet" />
+
+  <!-- KaTeX CDN -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+
+  <!-- Master Config & Modular Styles -->
+  <link rel="stylesheet" href="./css/config.css" />
+  <link rel="stylesheet" href="./css/theme.css" />
+  <link rel="stylesheet" href="./css/slides.css" />
+
+  <!-- Auth-Ready Entry Point (ONLY script loaded in HTML) -->
+  <script type="module" src="./js/gatekeeper.js"></script>
+</head>
+<body>
+  <div class="progress-track" aria-hidden="true">
+    <div class="progress-fill" id="progress-fill"></div>
+  </div>
+
+  <main class="deck" id="deck">
+    <!-- SLIDE 1: MAIN SECTION SLIDE — Section 02 -->
+    <section class="slide slide--section active" id="slide-01" data-slide="01">
+      <div class="slide-body" style="justify-content: center; max-width: 960px; gap: 1rem;">
+        <div class="section-numeral" id="s01-num">02</div>
+        <h1 id="s01-title" style="font-size: calc(var(--fs-title) * 1.25); font-weight: 700;">
+          Linear Algebra: Systems, Scale &amp; Eigenvalues
+        </h1>
+        <p id="s01-subtitle" style="font-size: var(--fs-subtitle); color: rgba(255,255,255,0.9); max-width: 820px;">
+          Why solving $Ax = b$ and finding hidden axes power modern engineering, graphics, and AI.
+        </p>
+      </div>
+    </section>
+
+    <!-- SLIDE 2: Intuition for Ax = b -->
+    <section class="slide" id="slide-02" data-slide="02" data-sim="./sims/linear-systems-sim.js">
+      <header class="slide-header" id="s02-header">
+        <div class="eyebrow" id="s02-eyebrow">SECTION 02 • LINEAR SYSTEMS</div>
+        <h2 class="slide-title" id="s02-title">Looking Beyond Algebra: Intuition for $Ax = b$</h2>
+      </header>
+      <div class="slide-body" style="gap: 0.8rem;">
+        <p class="fragment" id="s02-narrative" data-order="1">
+          Before running a formula, you can <em>see</em> what a system is doing geometrically—each row is a constraint (a line in 2D, a plane in 3D), and solving means finding where all constraints agree.
+        </p>
+        <div class="sim-panel grid-48-52" id="sim-slide-02" style="flex: 1; min-height: 0;">
+          <div class="card-white sim-panel fragment" id="s02-cases-panel" data-order="2" style="justify-content: space-between;"></div>
+          <div class="card sim-panel fragment" id="s02-plot-panel" data-order="3"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 3: How Computers Actually Solve Ax = b -->
+    <section class="slide" id="slide-03" data-slide="03">
+      <header class="slide-header" id="s03-header">
+        <div class="eyebrow" id="s03-eyebrow">2.1 SOLVING LINEAR SYSTEMS</div>
+        <h2 class="slide-title" id="s03-title">How Computers Solve $Ax = b$ (And Why $A^{-1}$ Is a Lie)</h2>
+      </header>
+      <div class="slide-body" style="gap: 0.9rem;">
+        <p class="fragment" id="s03-framing" data-order="1">
+          In Class 12 we write $x = A^{-1}b$. In real engineering software (ANSYS, OpenFOAM, PyTorch), <strong>we almost never compute $A^{-1}$</strong>—it is slow, destroys sparsity, and amplifies numerical rounding errors.
+        </p>
+        <div class="grid-2-equal" style="flex: 1; min-height: 0;">
+          <div class="card-white fragment" id="s03-direct-card" data-order="2" style="display: flex; flex-direction: column; justify-content: space-between; border-top: 4px solid var(--accent-amber);">
+            <div>
+              <span class="badge badge-amber">Direct Solvers</span>
+              <h3 id="s03-direct-t" style="margin-top: 0.5rem;">Gaussian Elimination / $LU$</h3>
+            </div>
+            <ul class="keynote-list">
+              <li id="s03-d1">Factorizes $A = LU$ into triangular matrices and solves via fast forward/backward substitution.</li>
+              <li id="s03-d2"><strong>Best for:</strong> Small-to-medium systems ($N \le 10,000$) or dense matrices.</li>
+              <li id="s03-d3"><strong>Weakness:</strong> Cost explodes as $O(N^3)$ and memory as $O(N^2)$.</li>
+            </ul>
+          </div>
+
+          <div class="card-white fragment" id="s03-iter-card" data-order="3" style="display: flex; flex-direction: column; justify-content: space-between; border-top: 4px solid var(--accent-primary);">
+            <div>
+              <span class="badge">Iterative Solvers</span>
+              <h3 id="s03-iter-t" style="margin-top: 0.5rem;">Guess $\rightarrow$ Measure Error $\rightarrow$ Refine</h3>
+            </div>
+            <div style="display: flex; align-items: center; justify-content: center; padding: 0.25rem 0;">
+              <svg viewBox="0 0 440 110" style="width: 100%; max-height: 110px; height: auto;" role="img" aria-label="Iterative Solver Loop">
+                <defs>
+                  <marker id="it-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                    <path d="M 0 1 L 10 5 L 0 9 z" fill="#1a73e8" />
+                  </marker>
+                </defs>
+                <rect x="8" y="18" width="106" height="44" rx="8" fill="#e8f0fe" stroke="#1a73e8" stroke-width="1.5" />
+                <text x="61" y="45" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="13" font-weight="700" fill="#1a73e8">Guess x₀</text>
+
+                <line x1="114" y1="40" x2="146" y2="40" stroke="#1a73e8" stroke-width="2" marker-end="url(#it-arr)" />
+
+                <rect x="150" y="18" width="146" height="44" rx="8" fill="#fef7e0" stroke="#e37400" stroke-width="1.5" />
+                <text x="223" y="45" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="13" font-weight="700" fill="#e37400">Residual r = b − Ax</text>
+
+                <line x1="296" y1="40" x2="328" y2="40" stroke="#1a73e8" stroke-width="2" marker-end="url(#it-arr)" />
+
+                <rect x="332" y="18" width="100" height="44" rx="8" fill="#e6f4ea" stroke="#188038" stroke-width="1.5" />
+                <text x="382" y="45" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="13" font-weight="700" fill="#188038">Update x</text>
+
+                <path d="M 382 62 L 382 92 L 223 92 L 223 66" fill="none" stroke="#1a73e8" stroke-width="1.8" stroke-dasharray="4 3" marker-end="url(#it-arr)" />
+                <text x="302" y="106" text-anchor="middle" font-family="Roboto, sans-serif" font-size="11" font-weight="600" fill="#5f6368">Repeat until ||r|| ≈ 0</text>
+              </svg>
+            </div>
+            <ul class="keynote-list">
+              <li id="s03-i1"><strong>Examples:</strong> Jacobi, Conjugate Gradient (CG), GMRES.</li>
+              <li id="s03-i2"><strong>Best for:</strong> Giant sparse engineering meshes (millions of unknowns).</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="card fragment" id="s03-callout" data-order="4" style="background: var(--bg-tint-blue); border-color: #aecbfa; padding: 0.7rem 1.2rem; flex-shrink: 0;">
+          <p id="s03-callout-p" style="color: var(--text-primary);">
+            <em>"When an engineering problem has 1,000,000 coupled unknowns, choosing the right solver is the difference between <strong>1 second</strong> and <strong>1 year</strong>."</em>
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 4: The O(N^3) Scaling Wall & Sparsity -->
+    <section class="slide" id="slide-04" data-slide="04" data-sim="./sims/scaling-sparsity-sim.js">
+      <header class="slide-header" id="s04-header">
+        <div class="eyebrow" id="s04-eyebrow">2.1 SOLVING LINEAR SYSTEMS • SCALE</div>
+        <h2 class="slide-title" id="s04-title">The $O(N^3)$ Wall &amp; Why Sparsity Saves Engineering</h2>
+      </header>
+      <div class="slide-body" style="gap: 0.75rem;">
+        <p class="fragment" id="s04-narrative" data-order="1">
+          Standard dense elimination requires $\approx \frac{2}{3}N^3$ operations and $8N^2$ bytes of RAM (FP64). Doubling the unknowns makes the solve <strong>8× slower</strong>.
+        </p>
+        <div class="sim-panel grid-52-48" id="sim-slide-04" style="flex: 1; min-height: 0;">
+          <div class="card-white sim-panel fragment" id="s04-calc-panel" data-order="2"></div>
+          <div class="card sim-panel fragment" id="s04-spy-panel" data-order="3"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 5: SUB-SECTION SLIDE — 2.2 Eigenvalues & Eigenvectors -->
+    <section class="slide slide--subsection" id="slide-05" data-slide="05">
+      <div class="slide-body" style="justify-content: center; max-width: 900px; gap: 1.1rem;">
+        <div class="eyebrow" id="s05-eyebrow">SECTION 02 • SUB-SECTION 2.2</div>
+        <div class="subsection-bar"></div>
+        <h2 id="s05-title" style="font-size: calc(var(--fs-title) * 1.25); font-weight: 700;">Eigenvalues &amp; Eigenvectors</h2>
+        <p id="s05-subtitle" style="font-size: var(--fs-subtitle);">
+          We learn how to compute $\det(A - \lambda I) = 0$ for exams—now let's see what they actually mean and where they run the world.
+        </p>
+      </div>
+    </section>
+
+    <!-- SLIDE 6: Visual Intuition — What a Matrix Does to Space -->
+    <section class="slide" id="slide-06" data-slide="06" data-sim="./sims/eigen-transform-sim.js">
+      <header class="slide-header" id="s06-header">
+        <div class="eyebrow" id="s06-eyebrow">2.2 EIGENVALUES • GEOMETRIC INTUITION</div>
+        <h2 class="slide-title" id="s06-title">The Hidden Directions That Never Rotate</h2>
+      </header>
+      <div class="slide-body" style="gap: 0.75rem;">
+        <div class="eq-stage fragment" id="s06-equation" data-order="1">
+          <div>$$A\mathbf{v} = \lambda \mathbf{v}$$</div>
+          <div class="eq-annotation">Most vectors get knocked off their line—<strong>eigenvectors ($\mathbf{v}$)</strong> stay on their exact line and only stretch by <strong>eigenvalue ($\lambda$)</strong>.</div>
+        </div>
+        <div class="sim-panel grid-55-45" id="sim-slide-06" style="flex: 1; min-height: 0;">
+          <div class="card-white sim-panel fragment" id="s06-canvas-panel" data-order="2" style="padding: 0.65rem;"></div>
+          <div class="card sim-panel fragment" id="s06-controls-panel" data-order="3" style="justify-content: space-between;"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 7: Application 1 (Mech & Civil) — Principal Stress -->
+    <section class="slide" id="slide-07" data-slide="07" data-sim="./sims/principal-stress-sim.js">
+      <header class="slide-header" id="s07-header">
+        <div class="eyebrow" id="s07-eyebrow">2.2 APPLICATIONS • MECHANICS OF MATERIALS</div>
+        <h2 class="slide-title" id="s07-title">Why Bridges Don't Snap: Principal Stress Planes</h2>
+      </header>
+      <div class="slide-body" style="gap: 0.75rem;">
+        <div class="eq-stage fragment" id="s07-equation" data-order="1" style="padding: 0.35rem 1rem;">
+          <div>$$\boldsymbol{\sigma} = \begin{bmatrix} \sigma_x & \tau_{xy} \\ \tau_{xy} & \sigma_y \end{bmatrix} \quad \xrightarrow{\text{Eigen-decomposition}} \quad \begin{bmatrix} \sigma_1 & 0 \\ 0 & \sigma_2 \end{bmatrix}$$</div>
+        </div>
+        <div class="sim-panel grid-48-52" id="sim-slide-07" style="flex: 1; min-height: 0;">
+          <div class="fragment" id="s07-left-panel" data-order="2" style="display: flex; flex-direction: column; justify-content: space-between; gap: 0.65rem; min-height: 0; overflow: hidden;">
+            <ul class="keynote-list" style="gap: 0.55rem;">
+              <li id="s07-b1"><strong>Lab Limitation:</strong> A UTM pulls a metal rod to measure <strong>pure tensile strength</strong>—not messy combinations of pulling and twisting (shear).</li>
+              <li id="s07-b2"><strong>Real Bridges &amp; Blades:</strong> Every point experiences both normal ($\sigma_x, \sigma_y$) and shear ($\tau_{xy}$) stress.</li>
+              <li id="s07-b3"><strong>Eigenvalue Solution:</strong> Symmetric stress <strong>eigenvectors</strong> give the exact angle where <strong>shear vanishes ($\tau = 0$)</strong>, and <strong>eigenvalues</strong> ($\sigma_1, \sigma_2$) give max pure tension!</li>
+            </ul>
+            <div class="img-placeholder" data-asset-name="utm-tensile" style="position: relative; overflow: hidden; flex: 1; min-height: 60px;">
+              <img src="./assets/utm-tensile.jpg" alt="UTM Tensile Test Machine or Bridge Beam" style="width:100%;height:100%;object-fit:contain;display:none;" onload="this.style.display='block';this.nextElementSibling.style.display='none';" />
+              <span>📷 <span class="mono">assets/utm-tensile.jpg</span> — UTM Tensile Test / Bridge Beam</span>
+            </div>
+          </div>
+          <div class="card-white sim-panel fragment" id="s07-sim-panel" data-order="3" style="padding: 0.75rem;"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 8: Application 2 (EE, ECE & Mech) — Control Systems & Stability -->
+    <section class="slide" id="slide-08" data-slide="08" data-sim="./sims/control-eigen-sim.js">
+      <header class="slide-header" id="s08-header">
+        <div class="eyebrow" id="s08-eyebrow">2.2 APPLICATIONS • CONTROL &amp; CIRCUITS</div>
+        <h2 class="slide-title" id="s08-title">Will the Rocket Crash or Hover? Eigenvalues Decide</h2>
+      </header>
+      <div class="slide-body" style="gap: 0.65rem;">
+        <div class="eq-stage fragment" id="s08-equation" data-order="1" style="padding: 0.35rem 1rem;">
+          <div>$$\dot{\mathbf{x}} = A\mathbf{x} \quad \Longrightarrow \quad \mathbf{x}(t) \sim e^{\lambda t}\mathbf{v}, \quad \lambda = \color{#D93025}{\sigma} \pm i\color{#1A73E8}{\omega}$$</div>
+        </div>
+        <div class="grid-4-cols fragment" id="s08-rules" data-order="2" style="grid-template-columns: repeat(3, 1fr); flex-shrink: 0;">
+          <div class="card-white" style="border-top: 3px solid var(--accent-red); padding: 0.55rem 0.75rem;">
+            <p style="font-size: var(--fs-notes);"><strong style="color: var(--accent-red);">Re(λ) &gt; 0 (Unstable):</strong> Disturbances grow ($e^{+\sigma t}$) $\rightarrow$ rocket tips over.</p>
+          </div>
+          <div class="card-white" style="border-top: 3px solid var(--accent-green); padding: 0.55rem 0.75rem;">
+            <p style="font-size: var(--fs-notes);"><strong style="color: var(--accent-green);">Re(λ) &lt; 0 (Stable):</strong> Feedback ($A - BK$) shifts poles left so errors decay ($e^{-\sigma t}$).</p>
+          </div>
+          <div class="card-white" style="border-top: 3px solid var(--accent-primary); padding: 0.55rem 0.75rem;">
+            <p style="font-size: var(--fs-notes);"><strong style="color: var(--accent-primary);">Im(λ) ≠ 0 (Oscillation):</strong> Sets ringing frequency $\omega$ (RLC / suspension).</p>
+          </div>
+        </div>
+        <div class="sim-panel fragment" id="sim-slide-08" data-order="3" style="flex: 1; min-height: 0;"></div>
+      </div>
+    </section>
+
+    <!-- SLIDE 9: Application 3 (CSE & ECE) — Image Compression via SVD -->
+    <section class="slide" id="slide-09" data-slide="09" data-sim="./sims/svd-compress-sim.js">
+      <header class="slide-header" id="s09-header">
+        <div class="eyebrow" id="s09-eyebrow">2.2 APPLICATIONS • COMPUTER VISION &amp; DATA</div>
+        <h2 class="slide-title" id="s09-title">Shrinking Images by 85%: Singular Value Decomposition</h2>
+      </header>
+      <div class="slide-body" style="gap: 0.65rem;">
+        <div class="card fragment" id="s09-top" data-order="1" style="padding: 0.55rem 1rem; display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-shrink: 0;">
+          <p style="font-size: var(--fs-notes);">
+            An image is a matrix $A_{m \times n}$. <strong>SVD</strong> ($A = U\Sigma V^T$) ranks patterns from strongest ($\sigma_1$) to noise ($\sigma_n$). Keeping top <strong>$k$</strong> drops storage from $mn$ to <strong>$k(m + n + 1)$</strong>!
+          </p>
+        </div>
+        <div class="card-white sim-panel fragment" id="sim-slide-09" data-order="2" style="flex: 1; min-height: 0; padding: 0.75rem;"></div>
+      </div>
+    </section>
+
+    <!-- SLIDE 10: Where Else Eigenvalues Hide + Bridge to Section 03 -->
+    <section class="slide" id="slide-10" data-slide="10">
+      <header class="slide-header" id="s10-header">
+        <div class="eyebrow" id="s10-eyebrow">2.2 APPLICATIONS • EVERYWHERE IN CS &amp; GRAPHICS</div>
+        <h2 class="slide-title" id="s10-title">From Google Search to 3D Games</h2>
+      </header>
+      <div class="slide-body" style="gap: 0.85rem;">
+        <div class="grid-2-equal" style="flex: 1; min-height: 0;">
+          <div class="card" id="s10-card-a" style="display: grid; grid-template-rows: auto minmax(120px, 1fr) auto; gap: 0.65rem; border-top: 4px solid var(--accent-primary); min-height: 0; overflow: hidden;">
+            <div class="fragment" data-order="1" style="display: flex; align-items: center; justify-content: space-between;">
+              <span class="badge">Search Engines • Google PageRank</span>
+            </div>
+            <div class="img-placeholder fragment" data-order="1" data-asset-name="pagerank" style="position: relative; overflow: hidden; width: 100%; height: 100%; background: #ffffff; border-style: solid; border-color: var(--border-color);">
+              <img src="./assets/pagerank.jpg" alt="Google PageRank Graph" style="width:100%;height:100%;object-fit:contain;display:none;" onload="this.style.display='block';this.nextElementSibling.style.display='none';" />
+              <svg viewBox="0 0 360 190" style="width: 100%; max-height: 100%; height: auto;" role="img" aria-label="PageRank Directed Web Graph">
+                <defs>
+                  <marker id="pr-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+                    <path d="M 0 1 L 10 5 L 0 9 z" fill="#5f6368" />
+                  </marker>
+                </defs>
+                <line x1="70" y1="45" x2="160" y2="85" stroke="#5f6368" stroke-width="1.6" marker-end="url(#pr-arr)" />
+                <line x1="70" y1="145" x2="160" y2="105" stroke="#5f6368" stroke-width="1.6" marker-end="url(#pr-arr)" />
+                <line x1="290" y1="45" x2="205" y2="85" stroke="#5f6368" stroke-width="1.6" marker-end="url(#pr-arr)" />
+                <line x1="290" y1="145" x2="205" y2="105" stroke="#5f6368" stroke-width="1.6" marker-end="url(#pr-arr)" />
+                <line x1="70" y1="45" x2="70" y2="122" stroke="#bdc1c6" stroke-width="1.2" marker-end="url(#pr-arr)" />
+                <circle cx="182" cy="95" r="28" fill="#e8f0fe" stroke="#1a73e8" stroke-width="3" />
+                <text x="182" y="99" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="14" font-weight="700" fill="#1a73e8">Hub B</text>
+                <circle cx="55" cy="40" r="16" fill="#f8f9fa" stroke="#5f6368" stroke-width="1.5" />
+                <text x="55" y="45" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="12" font-weight="700" fill="#202124">A</text>
+                <circle cx="55" cy="150" r="16" fill="#f8f9fa" stroke="#5f6368" stroke-width="1.5" />
+                <text x="55" y="155" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="12" font-weight="700" fill="#202124">C</text>
+                <circle cx="305" cy="40" r="16" fill="#f8f9fa" stroke="#5f6368" stroke-width="1.5" />
+                <text x="305" y="45" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="12" font-weight="700" fill="#202124">D</text>
+                <circle cx="305" cy="150" r="16" fill="#f8f9fa" stroke="#5f6368" stroke-width="1.5" />
+                <text x="305" y="155" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="12" font-weight="700" fill="#202124">E</text>
+              </svg>
+            </div>
+            <ul class="keynote-list fragment" data-order="2" style="gap: 0.4rem;">
+              <li id="s10-a1">Models the web as a giant <strong>transition matrix $M$</strong> of links between billions of pages.</li>
+              <li id="s10-a2">Google's ranking score is the <strong>dominant eigenvector</strong> ($M\mathbf{r} = 1\cdot\mathbf{r}$, $\lambda = 1$).</li>
+            </ul>
+          </div>
+
+          <div class="card" id="s10-card-b" style="display: grid; grid-template-rows: auto minmax(120px, 1fr) auto; gap: 0.65rem; border-top: 4px solid var(--accent-green); min-height: 0; overflow: hidden;">
+            <div class="fragment" data-order="3" style="display: flex; align-items: center; justify-content: space-between;">
+              <span class="badge badge-green">3D Graphics &amp; Robotics • Euler's Theorem</span>
+            </div>
+            <div class="img-placeholder fragment" data-order="3" data-asset-name="3d-rotation" style="position: relative; overflow: hidden; width: 100%; height: 100%; background: #ffffff; border-style: solid; border-color: var(--border-color);">
+              <img src="./assets/3d-rotation.jpg" alt="3D Rotation Axis Eigenvector" style="width:100%;height:100%;object-fit:contain;display:none;" onload="this.style.display='block';this.nextElementSibling.style.display='none';" />
+              <svg viewBox="0 0 360 190" style="width: 100%; max-height: 100%; height: auto;" role="img" aria-label="3D Cube Rotation Around Fixed Eigenvector Axis">
+                <!-- Fixed Eigenvector Axis -->
+                <line x1="180" y1="12" x2="180" y2="178" stroke="#188038" stroke-width="3" stroke-dasharray="5 3" />
+                <!-- Wireframe Cube -->
+                <polygon points="130,65 210,50 230,115 150,130" fill="rgba(26,115,232,0.12)" stroke="#1a73e8" stroke-width="2" />
+                <polygon points="150,85 230,70 230,115 150,130" fill="rgba(26,115,232,0.08)" stroke="#1a73e8" stroke-width="1.5" />
+                <!-- Rotation Arc -->
+                <path d="M 140 36 A 45 14 0 1 1 220 36" fill="none" stroke="#e37400" stroke-width="2.5" />
+                <polygon points="220,36 212,30 214,42" fill="#e37400" />
+                <text x="192" y="26" font-family="DM Sans, sans-serif" font-size="12" font-weight="700" fill="#188038">Fixed Axis (λ = 1)</text>
+              </svg>
+            </div>
+            <ul class="keynote-list fragment" data-order="4" style="gap: 0.4rem;">
+              <li id="s10-b1">Every 3D rotation matrix $R$ in games &amp; robotics has one real eigenvalue <strong>$\lambda = 1$</strong>.</li>
+              <li id="s10-b2">Its <strong>eigenvector</strong> is the exact <strong>fixed axis of rotation</strong> that stays still while everything spins.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="card fragment" id="s10-bridge" data-order="5" style="background: var(--bg-tint-blue); border-color: #aecbfa; display: flex; align-items: center; justify-content: space-between; padding: 0.65rem 1.2rem; flex-shrink: 0;">
+          <span style="font-family:var(--font-display);font-size:var(--fs-main);font-weight:700;color:var(--text-primary);">
+            Next up: Section 03 — Ordinary Differential Equations (ODEs): How Nature Evolves in Time
+          </span>
+          <span class="badge" style="background:#ffffff;white-space:nowrap;">Section 03 →</span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <nav class="deck-nav" aria-label="Slide navigation">
+    <div style="display:flex;align-items:center;gap:0.65rem;">
+      <select id="slide-jump" class="nav-btn" aria-label="Jump to slide or section" style="max-width:260px;"></select>
+      <span class="mono" id="slide-counter">Slide 1 / 10</span>
+    </div>
+    <div class="nav-controls">
+      <button class="nav-btn" id="prev-btn" type="button">← Prev</button>
+      <button class="nav-btn" id="next-btn" type="button">Next →</button>
+    </div>
+    <div class="mono">← / → or Space to Step</div>
+  </nav>
+</body>
+</html>

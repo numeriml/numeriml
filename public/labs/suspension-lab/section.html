@@ -1,0 +1,71 @@
+<!-- ==================== LAB 01 SLIDE 1: MAIN LAB SECTION ==================== -->
+<section class="slide slide--section" id="lab1-slide-01" style="background: linear-gradient(135deg, #0f4c81 0%, #174ea6 100%);">
+  <div class="section-cover-inner">
+    <div class="section-num-bg" aria-hidden="true">LAB 01</div>
+    <span class="eyebrow" id="lab1-s01-eyebrow">SECTION 05 • HANDS-ON ENGINEERING LAB</span>
+    <h1 class="slide-title" id="lab1-s01-title">Hands-On Engineering Lab: Design a Car Suspension</h1>
+    <p class="section-subtitle" id="lab1-s01-subtitle">
+      Build the equation, pick a numerical solver, and tune one suspension to survive 4 Indian road benchmarks.
+    </p>
+  </div>
+</section>
+
+<!-- ==================== LAB 01 SLIDE 2: MISSION BRIEFING ==================== -->
+<section class="slide" id="lab1-slide-02">
+  <header class="slide-header">
+    <span class="eyebrow" id="lab1-s02-eyebrow">HANDS-ON LAB • DESIGN SPECIFICATION</span>
+    <h2 class="slide-title" id="lab1-s02-title">Your Challenge: One Suspension, Four Road Tests</h2>
+  </header>
+  <div class="slide-body" style="gap: 0.75rem;">
+    <p class="fragment" id="lab1-s02-top" data-order="1" style="font-size: var(--fs-main);">
+      You are the lead chassis engineer. Pick <strong>one spring ($k$)</strong> and <strong>one damper ($c$)</strong> that passes all 4 conflicting road tests—without making the ride bone-jarring or blowing up your numerical solver.
+    </p>
+
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:0.9rem;flex:1;min-height:0;">
+      <div class="card-white fragment" id="lab1-s02-b1" data-order="2" style="padding:0.9rem 1.1rem;border-left:5px solid #1a73e8;display:flex;flex-direction:column;justify-content:center;gap:0.35rem;">
+        <div style="display:flex;justify-content:space-between;align-items:center;">
+          <strong style="font-size:var(--fs-notes);color:var(--accent-primary);">S1 • Solo Pothole Hit</strong>
+          <span class="mono badge">m = 300 kg</span>
+        </div>
+        <div style="font-size:var(--fs-notes);color:var(--text-primary);">Max dip $\le 12.0\text{ cm}$, settled $\le 1.5\text{ cm}$ after $1.5\text{ s}$.</div>
+        <div style="font-size:0.95rem;color:var(--accent-red);font-weight:600;">Too low $k$ → suspension bottoms out!</div>
+      </div>
+
+      <div class="card-white fragment" id="lab1-s02-b2" data-order="3" style="padding:0.9rem 1.1rem;border-left:5px solid #188038;display:flex;flex-direction:column;justify-content:center;gap:0.35rem;">
+        <div style="display:flex;justify-content:space-between;align-items:center;">
+          <strong style="font-size:var(--fs-notes);color:var(--accent-green);">S2 • Family Trip (5 People Loaded)</strong>
+          <span class="mono badge badge-green">m = 450 kg</span>
+        </div>
+        <div style="font-size:var(--fs-notes);color:var(--text-primary);">Max dip $\le 15.0\text{ cm}$, settled $\le 2.0\text{ cm}$ after $2.0\text{ s}$.</div>
+        <div style="font-size:0.95rem;color:var(--accent-red);font-weight:600;">Soft springs sag under extra passenger weight!</div>
+      </div>
+
+      <div class="card-white fragment" id="lab1-s02-b3" data-order="4" style="padding:0.9rem 1.1rem;border-left:5px solid #e37400;display:flex;flex-direction:column;justify-content:center;gap:0.35rem;">
+        <div style="display:flex;justify-content:space-between;align-items:center;">
+          <strong style="font-size:var(--fs-notes);color:#b06000;">S3 • Passenger Comfort ($g$-Jolt)</strong>
+          <span class="mono badge badge-amber">ISO Comfort</span>
+        </div>
+        <div style="font-size:var(--fs-notes);color:var(--text-primary);">Peak jolt $\le 1.80\,g$ (Pothole) &amp; $\le 1.20\,g$ (Curb Drop).</div>
+        <div style="font-size:0.95rem;color:var(--accent-red);font-weight:600;">Too high $k$ or locked $c$ → bone-jarring harsh jolt!</div>
+      </div>
+
+      <div class="card-white fragment" id="lab1-s02-b4" data-order="5" style="padding:0.9rem 1.1rem;border-left:5px solid #d93025;display:flex;flex-direction:column;justify-content:center;gap:0.35rem;">
+        <div style="display:flex;justify-content:space-between;align-items:center;">
+          <strong style="font-size:var(--fs-notes);color:var(--accent-red);">S4 • Fast Curb Recovery</strong>
+          <span class="mono badge badge-red">x₀ = 12 cm</span>
+        </div>
+        <div style="font-size:var(--fs-notes);color:var(--text-primary);">Settled $|x(t)| \le 1.0\text{ cm}$ for all $t \ge 1.2\text{ s}$.</div>
+        <div style="font-size:0.95rem;color:var(--accent-red);font-weight:600;">Low $c$ bounces forever; huge $c$ recovers too slowly!</div>
+      </div>
+    </div>
+
+    <div class="card fragment" id="lab1-s02-hint" data-order="6" style="background:var(--bg-tint-blue);border-color:#aecbfa;padding:0.55rem 1.1rem;text-align:center;font-size:var(--fs-notes);flex-shrink:0;">
+      Next slide: Launch the interactive workbench — can you score <strong>4/4 passes</strong>?
+    </div>
+  </div>
+</section>
+
+<!-- ==================== LAB 01 SLIDE 3: INTERACTIVE WORKBENCH ==================== -->
+<section class="slide" id="lab1-slide-03" data-sim="./labs/suspension-lab/suspension-lab.js" style="padding: 1.4rem 2.2rem 3.4rem;">
+  <div id="lab1-sim-slide-03" style="width:100%;height:100%;min-height:0;"></div>
+</section>

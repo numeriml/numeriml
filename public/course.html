@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mathematical Modeling in the Real World — Interactive Workshop</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@500;700&family=Roboto+Mono:wght@400;500;700&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+
+  <link rel="stylesheet" href="./css/config.css" />
+  <link rel="stylesheet" href="./css/theme.css" />
+  <link rel="stylesheet" href="./css/slides.css" />
+
+  <script type="application/json" id="section-registry">
+  [
+    { "id": "section1", "label": "Section 01: Mathematical Modelling", "path": "./sections/section1.html" },
+    { "id": "section2", "label": "Section 02: Linear Algebra",         "path": "./sections/section2.html" },
+    { "id": "section3", "label": "Section 03: Differential Equations & Calculus in ML", "path": "./sections/section3.html" },
+    { "id": "section4", "label": "Section 04: Linear Algebra Meets Simulation & ML", "path": "./sections/section4.html" },
+    {
+      "id": "lab-suspension",
+      "type": "lab",
+      "label": "Hands-On Lab: Suspension Design Benchmark",
+      "path": "./labs/suspension-lab/section.html",
+      "css": "./labs/suspension-lab/lab.css"
+    }
+  ]
+  </script>
+
+  <script type="module" src="./js/gatekeeper.js"></script>
+</head>
+<body>
+  <div class="progress-track" aria-hidden="true">
+    <div class="progress-fill" id="progress-fill"></div>
+  </div>
+
+  <main class="deck" id="deck"></main>
+
+  <nav class="deck-nav" aria-label="Slide navigation">
+    <div style="display:flex;align-items:center;gap:0.5rem;">
+      <a href="./" class="nav-btn" style="text-decoration:none;">← Back to Courses</a>
+      <select id="section-select" class="nav-btn" aria-label="Jump to section" style="max-width:220px;"></select>
+      <select id="slide-jump" class="nav-btn" aria-label="Jump to slide" style="max-width:220px;"></select>
+      <span class="mono" id="slide-counter">Slide 1 / 1</span>
+    </div>
+    <div class="nav-controls">
+      <button class="nav-btn" id="prev-btn" type="button">← Prev</button>
+      <button class="nav-btn" id="next-btn" type="button">Next →</button>
+    </div>
+    <div class="mono">← / → or Space to Step</div>
+  </nav>
+</body>
+</html>

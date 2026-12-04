@@ -1,0 +1,42 @@
+:root {
+  /* === PALETTE (Google Keynote Light Theme) === */
+  --bg-slide: #ffffff;
+  --bg-surface: #f8f9fa;
+  --bg-tint-blue: #e8f0fe;
+  --bg-tint-green: #e6f4ea;
+  --bg-tint-amber: #fef7e0;
+  --bg-tint-red: #fce8e6;
+  --border-color: #dadce0;
+
+  --text-primary: #202124;
+  --text-secondary: #5f6368;
+  --accent-primary: #1a73e8;
+  --accent-green: #188038;
+  --accent-amber: #e37400;
+  --accent-red: #d93025;
+
+  /* === SPACING === */
+  --slide-pad-top: 7rem;
+  --slide-pad-bottom: 8.2rem;
+  --slide-pad-x: 9.25rem;
+  --section-title-gap: clamp(0.5rem, 1vh, 0.9rem);
+  --header-body-gap: 2.3rem;
+  --grid-gap: clamp(1.2rem, 2vw, 2rem);
+  --card-pad: clamp(0.9rem, 1.5vw, 1.4rem);
+  --card-radius: 15px;
+
+  /* === STRICT 4-TIER TYPOGRAPHY SYSTEM === */
+  --font-display: 'DM Sans', sans-serif;
+  --font-body: 'Roboto', sans-serif;
+  --font-mono: 'Roboto Mono', monospace;
+
+  --fs-title: 2.75rem;      /* Tier 1: Slide Titles (h1 / h2) */
+  --fs-subtitle: 2rem;      /* Tier 2: Subtitles, Card Headings (h3), Sub-headers */
+  --fs-main: 1.51rem;       /* Tier 3: Main body paragraphs, bullet points, primary labels */
+  --fs-notes: 1.5rem;         /* Tier 4: Small hints, eyebrows, axis captions, footnotes */
+  --fs-sim: 1.45rem;        /* Interactive simulation text, controls, and formulas */
+  --fs-svg: 16px;           /* SVG diagram label text size */
+  --eq-scale: 1.5;          /* KaTeX display equation scale */
+  --arrow-width: 4;         /* Graph vector/arrow stroke thickness (px) */
+  --arrow-scale: 1.25;      /* Graph arrow length multiplier */
+}

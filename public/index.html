@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NumeriML — Interactive Computational Mathematics &amp; Engineering Labs</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@500;700&family=Roboto+Mono:wght@400;500;700&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./css/config.css" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg-slide, #ffffff);
+      color: var(--text-primary, #202124);
+      font-family: var(--font-body, 'Roboto', sans-serif);
+      line-height: 1.6;
+    }
+    .portal-nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border-color, #dadce0);
+      padding: 0.85rem 2.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .brand {
+      font-family: var(--font-display, 'DM Sans', sans-serif);
+      font-size: 1.45rem;
+      font-weight: 700;
+      color: var(--text-primary, #202124);
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .brand-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: var(--accent-primary, #1a73e8);
+      display: inline-block;
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+    }
+    .nav-links a {
+      text-decoration: none;
+      color: var(--text-secondary, #5f6368);
+      font-weight: 500;
+      font-size: 0.98rem;
+    }
+    .nav-links a:hover { color: var(--accent-primary, #1a73e8); }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+      padding: 0.58rem 1.2rem;
+      border-radius: 10px;
+      border: 1px solid var(--border-color, #dadce0);
+      background: #ffffff;
+      color: var(--text-primary, #202124);
+      font-family: var(--font-display, 'DM Sans', sans-serif);
+      font-weight: 700;
+      font-size: 0.95rem;
+      text-decoration: none;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .btn:hover { border-color: var(--accent-primary, #1a73e8); color: var(--accent-primary, #1a73e8); }
+    .btn-primary {
+      background: var(--accent-primary, #1a73e8);
+      border-color: var(--accent-primary, #1a73e8);
+      color: #ffffff;
+    }
+    .btn-primary:hover { background: #1557b0; color: #ffffff; }
+    .hero {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 4.5rem 2rem 3rem;
+      text-align: center;
+    }
+    .hero-eyebrow {
+      display: inline-block;
+      background: var(--bg-tint-blue, #e8f0fe);
+      color: var(--accent-primary, #1a73e8);
+      font-family: var(--font-mono, 'Roboto Mono', monospace);
+      font-size: 0.85rem;
+      font-weight: 700;
+      padding: 0.3rem 0.85rem;
+      border-radius: 999px;
+      margin-bottom: 1rem;
+    }
+    .hero h1 {
+      font-family: var(--font-display, 'DM Sans', sans-serif);
+      font-size: clamp(2.1rem, 4vw, 3.1rem);
+      line-height: 1.15;
+      margin-bottom: 1rem;
+    }
+    .hero p {
+      max-width: 720px;
+      margin: 0 auto 2rem;
+      font-size: 1.18rem;
+      color: var(--text-secondary, #5f6368);
+    }
+    .catalog {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 1rem 2rem 4.5rem;
+    }
+    .course-card {
+      background: var(--bg-surface, #f8f9fa);
+      border: 1px solid var(--border-color, #dadce0);
+      border-radius: var(--card-radius, 15px);
+      padding: 2rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1.4rem;
+    }
+    .course-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+    .course-head h2 {
+      font-family: var(--font-display, 'DM Sans', sans-serif);
+      font-size: 1.75rem;
+      margin-bottom: 0.35rem;
+    }
+    .progress-wrap {
+      background: #ffffff;
+      border: 1px solid var(--border-color, #dadce0);
+      border-radius: 10px;
+      padding: 0.8rem 1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+    }
+    .progress-label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+    .progress-track {
+      width: 100%;
+      height: 8px;
+      background: #e8eaed;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--accent-green, #188038);
+      border-radius: 999px;
+      transition: width 0.25s;
+    }
+    .modules-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 1rem;
+    }
+    .mod-card {
+      background: #ffffff;
+      border: 1px solid var(--border-color, #dadce0);
+      border-radius: 12px;
+      padding: 1.15rem 1.25rem;
+      text-decoration: none;
+      color: inherit;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 0.65rem;
+      transition: border-color 0.15s, transform 0.15s, box-shadow 0.15s;
+    }
+    .mod-card:hover {
+      border-color: var(--accent-primary, #1a73e8);
+      transform: translateY(-2px);
+      box-shadow: 0 6px 18px rgba(26, 115, 232, 0.08);
+    }
+    .mod-tag {
+      font-family: var(--font-mono, 'Roboto Mono', monospace);
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--accent-primary, #1a73e8);
+    }
+    .mod-card h3 {
+      font-family: var(--font-display, 'DM Sans', sans-serif);
+      font-size: 1.12rem;
+    }
+    .mod-card p {
+      font-size: 0.92rem;
+      color: var(--text-secondary, #5f6368);
+    }
+    .portal-footer {
+      border-top: 1px solid var(--border-color, #dadce0);
+      padding: 1.5rem 2rem;
+      text-align: center;
+      font-size: 0.9rem;
+      color: var(--text-secondary, #5f6368);
+    }
+  </style>
+</head>
+<body>
+  <header class="portal-nav">
+    <a href="./" class="brand"><span class="brand-dot"></span>NumeriML</a>
+    <nav class="nav-links">
+      <a href="#courses">Courses</a>
+      <div id="auth-nav">
+        <button type="button" class="btn" id="auth-btn">Sign In / Register</button>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <span class="hero-eyebrow">INTERACTIVE ENGINEERING &amp; COMPUTATIONAL MATH</span>
+      <h1>Mathematical Modeling in the Real World</h1>
+      <p>
+        Explore interactive engineering simulations, live numerical solvers, and browser-based physics labs—designed to connect first-year calculus and linear algebra to real-world systems and machine learning.
+      </p>
+      <div style="display:flex;justify-content:center;gap:0.85rem;flex-wrap:wrap;">
+        <a href="./course.html" class="btn btn-primary">Start Full Course →</a>
+        <a href="./labs/suspension-lab/standalone.html" class="btn">Launch Suspension Lab</a>
+      </div>
+    </section>
+
+    <section class="catalog" id="courses">
+      <div class="course-card">
+        <div class="course-head">
+          <div>
+            <h2>Course 01: Mathematical Modeling in the Real World</h2>
+            <p style="color:var(--text-secondary);">4 Core Modules + 1 Hands-On Engineering Benchmark Lab</p>
+          </div>
+          <a href="./course.html" class="btn btn-primary">Start Full Course</a>
+        </div>
+
+        <div class="progress-wrap">
+          <div class="progress-label">
+            <span>Course Progress</span>
+            <span class="mono" id="course-progress-pct">0%</span>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill" id="course-progress-bar"></div>
+          </div>
+        </div>
+
+        <div class="modules-grid">
+          <a href="./course.html?section=section1" class="mod-card">
+            <div>
+              <div class="mod-tag">SECTION 01</div>
+              <h3>Mathematical Modelling</h3>
+            </div>
+            <p>From physical reality to equations, heat transfer, ODEs, and computational scale.</p>
+          </a>
+
+          <a href="./course.html?section=section2" class="mod-card">
+            <div>
+              <div class="mod-tag">SECTION 02</div>
+              <h3>Linear Algebra</h3>
+            </div>
+            <p>Linear systems, matrix transformations, eigenvalues, principal stress, and $O(N^3)$ scaling.</p>
+          </a>
+
+          <a href="./course.html?section=section3" class="mod-card">
+            <div>
+              <div class="mod-tag">SECTION 03</div>
+              <h3>Differential Equations &amp; Calculus in ML</h3>
+            </div>
+            <p>Taylor series, Euler vs. RK4, grid explosion, damped oscillators, gradient descent, and the Chain Rule.</p>
+          </a>
+
+          <a href="./course.html?section=section4" class="mod-card">
+            <div>
+              <div class="mod-tag">SECTION 04</div>
+              <h3>Linear Algebra Meets Simulation &amp; ML</h3>
+            </div>
+            <p>Finite Difference `[1, -2, 1]` stencil, boundary conditions, and Vandermonde polynomial fitting.</p>
+          </a>
+
+          <a href="./course.html?section=lab-suspension" class="mod-card">
+            <div>
+              <div class="mod-tag">HANDS-ON LAB (DECK)</div>
+              <h3>Suspension Design Benchmark</h3>
+            </div>
+            <p>Interactive 3-slide engineering lab inside the workshop deck.</p>
+          </a>
+
+          <a href="./labs/suspension-lab/standalone.html" class="mod-card" style="border-color:#a8dab5;background:#f6fbf7;">
+            <div>
+              <div class="mod-tag" style="color:var(--accent-green);">STANDALONE LAB</div>
+              <h3>Quarter-Car Suspension Workbench</h3>
+            </div>
+            <p>Launch the animated tyre, spring-damper rig, and 4-scenario road benchmark directly.</p>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="portal-footer">
+    NumeriML • Computational Mathematics &amp; Engineering Simulation Portal
+  </footer>
+</body>
+</html>

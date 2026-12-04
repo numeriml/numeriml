@@ -1,0 +1,632 @@
+<!-- SLIDE 1: Title Slide -->
+    <section class="slide" data-section="section1" id="sec1-slide-01" data-slide="01" data-sim="./sims/title-hero-anim.js">
+      <div class="slide-body grid-55-45" style="align-items: center;">
+        <div id="sec1-s01-hero-text" style="display: flex; flex-direction: column; gap: 1.2rem;">
+          <div class="eyebrow" id="sec1-s01-eyebrow">INTERACTIVE ENGINEERING WORKSHOP</div>
+          <h1 id="sec1-s01-title" style="font-size: calc(var(--fs-title) * 1.25); font-weight: 700;">
+            Mathematical Modeling in the Real World
+          </h1>
+          <p id="sec1-s01-subtitle" style="font-size: clamp(1.2rem, 1.8vw, 1.55rem); font-style: italic; color: var(--text-secondary);">
+            From Linear Algebra &amp; Differential Equations to Modern AI
+          </p>
+          <div id="sec1-s01-presenter" style="margin-top: 1rem; padding-top: 1rem; border-top: 1px solid var(--border-color); font-size: var(--fs-main); color: var(--text-primary);">
+            <strong>Thivin Anandh</strong> &bull; Lead Analyst, HPC Systems R&amp;D  &bull; Ph.D., IISc Bangalore
+          </div>
+          <div id="sec1-s01-venue" style="font-size: var(--fs-notes); font-weight: 600; color: var(--accent-primary);">
+            Dec 05 &bull; Kongu Engineering College
+          </div>
+        </div>
+        <div class="canvas-wrap" id="sec1-sim-slide-01" style="height: 100%; border: none;"></div>
+      </div>
+    </section>
+
+    <!-- SLIDE 2: About the Speaker -->
+    <section class="slide" data-section="section1" id="sec1-slide-02" data-slide="02">
+      <header class="slide-header" id="sec1-s02-header">
+        <div class="eyebrow" id="sec1-s02-eyebrow">ABOUT THE SPEAKER</div>
+        <h2 class="slide-title" id="sec1-s02-title">Thivin Anandh</h2>
+      </header>
+      <div class="slide-body grid-30-70" style="align-items: stretch;">
+        <div class="card" id="sec1-s02-profile-card" style="display: flex; flex-direction: column; align-items: center; text-align: center; justify-content: center; gap: 0.9rem;">
+          <div id="sec1-s02-avatar" data-asset-name="speaker" style="position: relative; width: 120px; height: 120px; border-radius: 50%; background: var(--bg-tint-blue); border: 2px solid var(--accent-primary); display: flex; align-items: center; justify-content: center; overflow: hidden; font-family: var(--font-display); font-size: var(--fs-title); font-weight: 700; color: var(--accent-primary);">
+            <img src="./assets/speaker.jpeg" alt="Thivin Anandh" style="width:100%;height:100%;object-fit:cover;display:none;" onload="this.style.display='block';this.nextElementSibling.style.display='none';" />
+            <span>TA</span>
+          </div>
+          <div id="sec1-s02-role" style="font-size: var(--fs-main); color: var(--text-primary);">
+            <strong>Lead Analyst, HPC Systems R&amp;D</strong><br />Advanced Computing Labs,<br />
+          </div>
+          <div style="display: flex; gap: 0.4rem; flex-wrap: wrap; justify-content: center;">
+            <span class="badge">thivinanandh.github.io</span>
+            <span class="badge badge-green">Google Scholar</span>
+            <span class="badge badge-amber">GitHub</span>
+          </div>
+        </div>
+
+        <div style="display: flex; flex-direction: column; justify-content: center; gap: 1rem;">
+          <div class="card-white fragment" id="sec1-s02-journey" data-order="1">
+            <div id="sec1-s02-journey-p" style="font-size: var(--fs-main); color: var(--text-secondary);">
+              <strong>Academic Journey:</strong>
+              <div>- Ph.D. in Computational &amp; Data Sciences <strong>(IISc Bangalore)</strong></div>
+              <div>- Gold Medalist, B.E. Mechanical <strong>(KEC - 2015)</strong></div>
+            </div>
+          </div>
+          <div class="card-white fragment" id="sec1-s02-research" data-order="2">
+            <div id="sec1-s02-research-p" style="font-size: var(--fs-main); color: var(--text-secondary);">
+              <strong>Research:</strong>
+              <div>- Scientific Machine Learning | High Performance Computing | Computational Modelling | MLOps</div>
+              <div>- Worked with Shell Research Lab, ITC Research Lab, Garrett Motion Research India during my PhD tenure</div>
+            </div>
+          </div>
+          <div class="card-white fragment" id="sec1-s02-educator" data-order="3">
+            <div id="sec1-s02-educator-p" style="font-size: var(--fs-main); color: var(--text-secondary);">
+              <strong>Mentoring:</strong>
+              <div>- TA for 5+ Graduate level courses at IISc</div>
+              <div>- Organised &amp; trained students/professionals on Computational Sciences and ML</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 2B: What This Workshop Is (And Is Not) -->
+    <section class="slide" data-section="section1" id="sec1-slide-02b" data-slide="02b">
+      <header class="slide-header" id="sec1-s02b-header">
+        <div class="eyebrow" id="sec1-s02b-eyebrow">BEFORE WE BEGIN • GROUND RULES</div>
+        <h2 class="slide-title" id="sec1-s02b-title">What This Workshop Is (And Is Not)</h2>
+      </header>
+      <div class="slide-body" style="gap: 0.9rem;">
+        <div class="grid-50-50" style="flex: 1; min-height: 0;">
+          <div class="card fragment" id="sec1-s02b-not" data-order="1" style="background: var(--bg-tint-red); border-color: #f6aea9; border-top: 4px solid var(--accent-red); display: flex; flex-direction: column; justify-content: space-between; gap: 0.7rem;">
+            <div style="display: flex; align-items: center; justify-content: space-between;">
+              <h3 style="color: var(--accent-red);">What This Session Is NOT</h3>
+              <span class="badge badge-red">✕ Not an Exam Lecture</span>
+            </div>
+            <div style="display: flex; justify-content: center; padding: 0.25rem 0;">
+              <svg viewBox="0 0 260 120" style="width: 100%; max-height: 170px; height: 165px;" role="img" aria-label="Not rote derivations">
+                <rect x="55" y="12" width="150" height="96" rx="8" fill="#ffffff" stroke="#d93025" stroke-width="2" />
+                <line x1="76" y1="36" x2="184" y2="36" stroke="#bdc1c6" stroke-width="3.5" />
+                <line x1="76" y1="58" x2="168" y2="58" stroke="#bdc1c6" stroke-width="3.5" />
+                <line x1="76" y1="80" x2="152" y2="80" stroke="#bdc1c6" stroke-width="3.5" />
+                <line x1="40" y1="106" x2="220" y2="14" stroke="#d93025" stroke-width="5" stroke-linecap="round" />
+              </svg>
+            </div>
+            <ul class="keynote-list" style="gap: 0.45rem;">
+              <li id="sec1-s02b-n1"><strong>NOT</strong> a lecture to teach mathematical modelling or derivations from scratch.</li>
+              <li id="sec1-s02b-n2"><strong>NOT</strong> exam formulas or proofs to memorize today.</li>
+              <li id="sec1-s02b-n3"><strong>NOT</strong> to make you solve computational problems on your own.</li>
+            </ul>
+          </div>
+
+          <div class="card fragment" id="sec1-s02b-is" data-order="2" style="background: var(--bg-tint-green); border-color: #a8dab5; border-top: 4px solid var(--accent-green); display: flex; flex-direction: column; justify-content: space-between; gap: 0.7rem;">
+            <div style="display: flex; align-items: center; justify-content: space-between;">
+              <h3 style="color: var(--accent-green);">What This Session IS</h3>
+              <span class="badge badge-green">✓ Intuition &amp; Awareness</span>
+            </div>
+            <div style="display: flex; justify-content: center; padding: 0.25rem 0;">
+              <svg viewBox="0 0 280 120" style="width: 100%; max-height: 170px; height: 165px;" role="img" aria-label="Connecting math to real engineering and AI">
+                <rect x="8" y="24" width="76" height="72" rx="10" fill="#ffffff" stroke="#1a73e8" stroke-width="2" />
+                <text x="46" y="65" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="15" font-weight="700" fill="#1a73e8">Math</text>
+                <line x1="84" y1="60" x2="114" y2="60" stroke="#188038" stroke-width="3" />
+                <rect x="114" y="24" width="54" height="72" rx="10" fill="#188038" />
+                <text x="141" y="65" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="13" font-weight="700" fill="#ffffff">Bridge</text>
+                <line x1="168" y1="60" x2="198" y2="60" stroke="#188038" stroke-width="3" />
+                <rect x="198" y="24" width="74" height="72" rx="10" fill="#ffffff" stroke="#188038" stroke-width="2" />
+                <text x="235" y="65" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="15" font-weight="700" fill="#188038">Engg/AI</text>
+              </svg>
+            </div>
+            <div style="display: flex; flex-direction: column; gap: 0.55rem;">
+              <div class="card-white" id="sec1-s02b-y1" style="padding: 0.65rem 1rem; text-align: center; font-family: var(--font-display); font-size: var(--fs-subtitle); font-weight: 700; color: var(--accent-green);">Awareness</div>
+              <div class="card-white" id="sec1-s02b-y2" style="padding: 0.65rem 1rem; text-align: center; font-family: var(--font-display); font-size: var(--fs-subtitle); font-weight: 700; color: var(--accent-green);">Meaning Behind Math</div>
+              <div class="card-white" id="sec1-s02b-y3" style="padding: 0.65rem 1rem; text-align: center; font-family: var(--font-display); font-size: var(--fs-subtitle); font-weight: 700; color: var(--accent-green);">Sparking Curiosity</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card fragment" id="sec1-s02b-callout" data-order="3" style="background: var(--bg-tint-blue); border-color: #aecbfa; padding: 0.7rem 1.2rem; flex-shrink: 0;">
+          <p id="sec1-s02b-callout-p" style="color: var(--text-primary); text-align: center;">
+            <em>"Once you see <strong>where</strong> a matrix or derivative lives in the real world, learning the math stops feeling like blind memorization."</em>
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 3: Workshop Roadmap -->
+    <section class="slide" data-section="section1" id="sec1-slide-03" data-slide="03">
+      <header class="slide-header" id="sec1-s03-header">
+        <div class="eyebrow" id="sec1-s03-eyebrow">WORKSHOP AGENDA</div>
+        <h2 class="slide-title" id="sec1-s03-title">What We Will Cover Today</h2>
+      </header>
+      <div class="slide-body" style="justify-content: center; gap: 0.7rem;">
+        <div class="card fragment" id="sec1-s03-step1" data-order="1" style="background: var(--bg-tint-blue); border-color: var(--accent-primary); display: flex; align-items: center; gap: 1.2rem; padding: 0.8rem 1.25rem;">
+          <span class="mono" style="font-size: 1.3rem; font-weight: 700; color: var(--accent-primary);">01</span>
+          <p id="sec1-s03-p1" style="color: var(--text-primary);"><strong>Introduction to Mathematical Modelling</strong> <span class="badge" style="background:#ffffff;margin-left:0.4rem;">Current</span> — Physical models, computational modelling, ML, HPC &amp; SciML.</p>
+        </div>
+        <div class="card-white fragment" id="sec1-s03-step2" data-order="2" style="display: flex; align-items: center; gap: 1.2rem; padding: 0.8rem 1.25rem;">
+          <span class="mono" style="font-size: 1.3rem; font-weight: 700; color: var(--text-secondary);">02</span>
+          <p id="sec1-s03-p2"><strong>Linear Algebra: Operators &amp; Solvers</strong> — Matrix multiplication as filters/kernels, assembling coupled systems ($Ax = b$), and sparsity.</p>
+        </div>
+        <div class="card-white fragment" id="sec1-s03-step3" data-order="3" style="display: flex; align-items: center; gap: 1.2rem; padding: 0.8rem 1.25rem;">
+          <span class="mono" style="font-size: 1.3rem; font-weight: 700; color: var(--text-secondary);">03</span>
+          <p id="sec1-s03-p3"><strong>Ordinary Differential Equations (ODEs)</strong> — What "solving" means, Spring–Mass &amp; RLC circuit twins, damping &amp; resonance.</p>
+        </div>
+        <div class="card-white fragment" id="sec1-s03-step4" data-order="4" style="display: flex; align-items: center; gap: 1.2rem; padding: 0.8rem 1.25rem;">
+          <span class="mono" style="font-size: 1.3rem; font-weight: 700; color: var(--text-secondary);">04</span>
+          <p id="sec1-s03-p4"><strong>The Bridge:</strong> — How Linear Algebra comes together with solving ODE and ML Workflows</p>
+        </div>
+        <div class="card-white fragment" id="sec1-s03-step5" data-order="5" style="display: flex; align-items: center; gap: 1.2rem; padding: 0.8rem 1.25rem;">
+          <span class="mono" style="font-size: 1.3rem; font-weight: 700; color: var(--text-secondary);">05</span>
+          <p id="sec1-s03-p5"><strong>Hands-On Interactive Workshop (1 Hour)</strong> — Sample Simulation sessions</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 4: MAIN SECTION SLIDE — Section 01 -->
+    <section class="slide slide--section" data-section="section1" id="sec1-slide-04" data-slide="04">
+      <div class="slide-body" style="justify-content: center; max-width: 920px; gap: 1rem;">
+        <div class="section-numeral" id="sec1-s04-num">01</div>
+        <h1 id="sec1-s04-title" style="font-size: calc(var(--fs-title) * 1.25); font-weight: 700;">Introduction to Mathematical Modelling</h1>
+        <p id="sec1-s04-subtitle" style="font-size: clamp(1.2rem, 1.8vw, 1.6rem); color: rgba(255,255,255,0.88); max-width: 780px;">
+          The equations on your exam sheet are the hidden engine behind engineering, supercomputers, and AI.
+        </p>
+      </div>
+    </section>
+
+    <!-- SLIDE 5: What is Mathematical Modelling? -->
+    <section class="slide" data-section="section1" id="sec1-slide-05" data-slide="05">
+      <header class="slide-header" id="sec1-s05-header">
+        <div class="eyebrow" id="sec1-s05-eyebrow">SECTION 01 • FOUNDATIONS</div>
+        <h2 class="slide-title" id="sec1-s05-title">What is Mathematical Modelling?</h2>
+      </header>
+      <div class="slide-body grid-46-54" style="align-items: center;">
+        <ul class="keynote-list">
+          <li class="fragment" id="sec1-s05-b1" data-order="1">
+            We learn Linear Algebra, Calculus, and Differential Equations—yet rarely see how they solve real-world systems.
+          </li>
+          <li class="fragment" id="sec1-s05-b2" data-order="2">
+            <strong>Mathematical modelling</strong> connects physical laws to equations that computers—which only understand <span class="mono" style="color:var(--accent-primary);font-weight:700;">0</span> and <span class="mono" style="color:var(--accent-green);font-weight:700;">1</span>—can solve.
+          </li>
+          <li class="fragment" id="sec1-s05-b3" data-order="3">
+            Mastering computational engineering demands a solid foundation across <strong>all three pillars</strong>: Physics, Mathematics, and Computer Science.
+          </li>
+        </ul>
+
+        <div class="fragment" id="sec1-s05-diagram" data-order="4" style="display:flex;align-items:center;justify-content:center;height:100%;min-height:0;">
+          <svg viewBox="0 0 540 430" style="width:100%;max-height:100%;height:auto;" role="img" aria-label="Computational Mathematics Triangle">
+            <defs>
+              <marker id="sec1-arr-b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M 0 1 L 10 5 L 0 9 z" fill="#1a73e8" /></marker>
+              <marker id="sec1-arr-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M 0 1 L 10 5 L 0 9 z" fill="#e37400" /></marker>
+              <marker id="sec1-arr-g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M 0 1 L 10 5 L 0 9 z" fill="#188038" /></marker>
+            </defs>
+            <circle cx="270" cy="235" r="88" fill="none" stroke="#dadce0" stroke-width="1.5" stroke-dasharray="5 5" />
+            <text x="270" y="230" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="15" font-weight="700" fill="#5f6368">Computational</text>
+            <text x="270" y="250" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="15" font-weight="700" fill="#5f6368">Engineering</text>
+
+            <line x1="238" y1="115" x2="122" y2="305" stroke="#1a73e8" stroke-width="2.5" marker-end="url(#sec1-arr-b)" />
+            <line x1="158" y1="348" x2="380" y2="348" stroke="#e37400" stroke-width="2.5" marker-end="url(#sec1-arr-a)" />
+            <line x1="418" y1="305" x2="302" y2="115" stroke="#188038" stroke-width="2.5" marker-end="url(#sec1-arr-g)" />
+
+            <rect x="82" y="188" width="138" height="28" rx="6" fill="#e8f0fe" stroke="#1a73e8" stroke-width="1" />
+            <text x="151" y="207" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="13" font-weight="700" fill="#1a73e8">Formulate Equations</text>
+
+            <rect x="196" y="366" width="148" height="28" rx="6" fill="#fef7e0" stroke="#e37400" stroke-width="1" />
+            <text x="270" y="385" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="13" font-weight="700" fill="#e37400">Discretize &amp; Solve</text>
+
+            <rect x="322" y="188" width="142" height="28" rx="6" fill="#e6f4ea" stroke="#188038" stroke-width="1" />
+            <text x="393" y="207" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="13" font-weight="700" fill="#188038">Predict &amp; Simulate</text>
+
+            <rect x="175" y="24" width="190" height="74" rx="12" fill="#ffffff" stroke="#1a73e8" stroke-width="2.5" />
+            <text x="270" y="55" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="16" font-weight="700" fill="#202124">Physical Phenomenon</text>
+            <text x="270" y="78" text-anchor="middle" font-family="Roboto, sans-serif" font-size="13" fill="#5f6368">Heat, Fluids, Circuits</text>
+
+            <rect x="16" y="310" width="196" height="74" rx="12" fill="#ffffff" stroke="#e37400" stroke-width="2.5" />
+            <text x="114" y="341" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="16" font-weight="700" fill="#202124">Mathematical Concepts</text>
+            <text x="114" y="364" text-anchor="middle" font-family="Roboto, sans-serif" font-size="13" fill="#5f6368">Calculus, LinAlg, PDEs</text>
+
+            <rect x="328" y="310" width="196" height="74" rx="12" fill="#ffffff" stroke="#188038" stroke-width="2.5" />
+            <text x="426" y="341" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="16" font-weight="700" fill="#202124">Computer Science</text>
+            <text x="426" y="364" text-anchor="middle" font-family="Roboto, sans-serif" font-size="13" fill="#5f6368">Algorithms, Memory, 0s &amp; 1s</text>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 6: SUB-SECTION SLIDE — 1.1 Physical Models -->
+    <section class="slide slide--subsection" data-section="section1" id="sec1-slide-06" data-slide="06">
+      <div class="slide-body" style="justify-content: center; max-width: 860px; gap: 1.1rem;">
+        <div class="eyebrow" id="sec1-s06-eyebrow">SECTION 01 • SUB-SECTION 1.1</div>
+        <div class="subsection-bar"></div>
+        <h2 id="sec1-s06-title" style="font-size: calc(var(--fs-title) * 1.25); font-weight: 700;">Physical Models &amp; Their Applications</h2>
+        <p id="sec1-s06-subtitle" style="font-size: clamp(1.15rem, 1.6vw, 1.45rem);">
+          How a few governing equations describe various physical phenomenon
+        </p>
+      </div>
+    </section>
+
+    <!-- SLIDE 7: The Heat Equation -->
+    <section class="slide" data-section="section1" id="sec1-slide-07" data-slide="07" data-sim="./sims/heat-sim.js">
+      <header class="slide-header" id="sec1-s07-header">
+        <div class="eyebrow" id="sec1-s07-eyebrow">1.1 PHYSICAL MODELS • THERMAL DIFFUSION</div>
+        <h2 class="slide-title" id="sec1-s07-title">The Heat Equation: Diffusion in Space &amp; Time</h2>
+      </header>
+      <div class="slide-body">
+        <div class="eq-stage fragment" id="sec1-s07-equation" data-order="1">
+          <div>$$\frac{\partial T}{\partial t} = \alpha \frac{\partial^2 T}{\partial x^2}$$</div>
+          <div class="eq-annotation">$T$: Temperature &bull; $t$: Time &bull; $x$: Position &bull; $\alpha$: Thermal Diffusivity</div>
+        </div>
+        <div class="grid-52-48">
+          <div class="card sim-panel fragment" id="sec1-sim-slide-07" data-order="2"></div>
+          <div class="grid-2x2">
+            <div class="card-white fragment" id="sec1-s07-c1" data-order="3" style="display:flex;flex-direction:column;gap:0.35rem;padding:0.65rem;min-height:0;overflow:hidden;">
+              <div class="img-placeholder" data-asset-name="boiler" style="position:relative;overflow:hidden;flex:1;min-height:0;">
+                <img src="./assets/boiler.jpeg" alt="Power Plant Boilers" style="width:100%;height:100%;object-fit:cover;display:none;" onload="this.style.display='block';this.nextElementSibling.style.display='none';" />
+                <span>📷 <span class="mono">assets/boiler.jpeg</span></span>
+              </div>
+              <h3 id="sec1-s07-c1-t" style="font-size:1.05rem;flex-shrink:0;">Power Plant Boilers</h3>
+              <p id="sec1-s07-c1-p" style="font-size:0.95rem;flex-shrink:0;">Steam generation &amp; turbine heat transfer.</p>
+            </div>
+            <div class="card-white fragment" id="sec1-s07-c2" data-order="4" style="display:flex;flex-direction:column;gap:0.35rem;padding:0.65rem;min-height:0;overflow:hidden;">
+              <div class="img-placeholder" data-asset-name="heatsink" style="position:relative;overflow:hidden;flex:1;min-height:0;">
+                <img src="./assets/heatsink.png" alt="Electronics Heat Sinks" style="width:100%;height:100%;object-fit:cover;display:none;" onload="this.style.display='block';this.nextElementSibling.style.display='none';" />
+                <span>📷 <span class="mono">assets/heatsink.png</span></span>
+              </div>
+              <h3 id="sec1-s07-c2-t" style="font-size:1.05rem;flex-shrink:0;">Electronics Heat Sinks</h3>
+              <p id="sec1-s07-c2-p" style="font-size:0.95rem;flex-shrink:0;">Cooling CPUs, GPUs &amp; smartphones.</p>
+            </div>
+            <div class="card-white fragment" id="sec1-s07-c3" data-order="5" style="display:flex;flex-direction:column;gap:0.35rem;padding:0.65rem;min-height:0;overflow:hidden;">
+              <div class="img-placeholder" data-asset-name="ablation" style="position:relative;overflow:hidden;flex:1;min-height:0;">
+                <img src="./assets/ablation.png" alt="Medical Tumor Ablation" style="width:100%;height:100%;object-fit:cover;display:none;" onload="this.style.display='block';this.nextElementSibling.style.display='none';" />
+                <span>📷 <span class="mono">assets/ablation.png</span></span>
+              </div>
+              <h3 id="sec1-s07-c3-t" style="font-size:1.05rem;flex-shrink:0;">Medical Tumor Ablation</h3>
+              <p id="sec1-s07-c3-p" style="font-size:0.95rem;flex-shrink:0;">Targeted heating to destroy cancer cells safely.</p>
+            </div>
+            <div class="card-white fragment" id="sec1-s07-c4" data-order="6" style="display:flex;flex-direction:column;gap:0.35rem;padding:0.65rem;min-height:0;overflow:hidden;">
+              <div class="img-placeholder" data-asset-name="ev-thermal" style="position:relative;overflow:hidden;flex:1;min-height:0;">
+                <img src="./assets/ev-thermal.jpg" alt="EV Batteries and Shields" style="width:100%;height:100%;object-fit:cover;display:none;" onload="this.style.display='block';this.nextElementSibling.style.display='none';" />
+                <span>📷 <span class="mono">assets/ev-thermal.jpg</span></span>
+              </div>
+              <h3 id="sec1-s07-c4-t" style="font-size:1.05rem;flex-shrink:0;">EV Batteries &amp; Shields</h3>
+              <p id="sec1-s07-c4-p" style="font-size:0.95rem;flex-shrink:0;">Preventing thermal runaway &amp; re-entry heat.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 8: Fluid Flow — Navier-Stokes -->
+    <section class="slide" data-section="section1" id="sec1-slide-08" data-slide="08">
+      <header class="slide-header" id="sec1-s08-header">
+        <div class="eyebrow" id="sec1-s08-eyebrow">1.1 PHYSICAL MODELS • FLUID DYNAMICS</div>
+        <h2 class="slide-title" id="sec1-s08-title">Fluid Flow: The Navier–Stokes Equations</h2>
+      </header>
+      <div class="slide-body">
+        <div class="eq-stage fragment" id="sec1-s08-equation" data-order="1">
+          <div>$$\rho \left(\frac{\partial \mathbf{u}}{\partial t} + \mathbf{u} \cdot \nabla \mathbf{u}\right) = -\nabla p + \mu \nabla^2 \mathbf{u}$$</div>
+          <div class="eq-annotation">$\mathbf{u}$: Velocity &bull; $p$: Pressure &bull; $\rho$: Density &bull; $\mu$: Viscosity</div>
+        </div>
+        <div class="grid-52-48">
+          <div class="card fragment" id="sec1-s08-media" data-order="2" style="display:flex;flex-direction:column;gap:0.5rem;justify-content:space-between;min-height:0;overflow:hidden;">
+            <div class="img-placeholder" data-asset-name="fluid-flow" style="position:relative;overflow:hidden;flex:1;min-height:0;">
+              <img src="./assets/fluid-flow.gif" alt="CFD Fluid Flow Visualization" style="object-fit:contain;display:none;" onload="this.style.display='block';this.nextElementSibling.style.display='none';" />
+              <div style="padding:1rem;">
+                <div style="font-weight:700;color:var(--text-primary);margin-bottom:0.35rem;">Real CFD GIF / Video Placeholder</div>
+                <div>Drop real CFD GIF/video at <span class="mono">assets/fluid-flow.gif</span> (2D Velocity Contour + Streamlines)</div>
+              </div>
+            </div>
+            <p id="sec1-s08-media-cap" style="font-size:0.95rem;text-align:center;flex-shrink:0;">
+              Solving Navier–Stokes reveals velocity contours &amp; wake vortices.
+              <a href="https://www.youtube.com/watch?v=2c2IhLzEZ2Y" target="_blank" rel="noopener" style="color:var(--accent-primary);font-weight:600;margin-left:0.4rem;">▶ Watch CFD Video</a>
+            </p>
+          </div>
+
+          <div style="display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:0.7rem;height:100%;min-height:0;overflow:hidden;">
+            <div class="card-white fragment" id="sec1-s08-c1" data-order="3" style="display:flex;flex-direction:column;gap:0.35rem;padding:0.65rem;min-height:0;overflow:hidden;">
+              <div class="img-placeholder" data-asset-name="airfoil" style="position:relative;overflow:hidden;flex:1;min-height:0;width:100%;">
+                <img src="./assets/airfoil.png" alt="Aerospace and F1" style="object-fit:cover;display:none;" onload="this.style.display='block';this.nextElementSibling.style.display='none';" />
+                <span>📷 <span class="mono" style="font-size:0.75rem;">airfoil.png</span></span>
+              </div>
+              <h3 id="sec1-s08-c1-t" style="font-size:1.25rem;flex-shrink:0;">Aerospace &amp; F1</h3>
+              <p id="sec1-s08-c1-p" style="font-size:1.05rem;line-height:1.25;flex-shrink:0;">Wing lift, downforce &amp; drag.</p>
+            </div>
+            <div class="card-white fragment" id="sec1-s08-c2" data-order="4" style="display:flex;flex-direction:column;gap:0.35rem;padding:0.65rem;min-height:0;overflow:hidden;">
+              <div class="img-placeholder" data-asset-name="bloodflow" style="position:relative;overflow:hidden;flex:1;min-height:0;width:100%;">
+                <img src="./assets/bloodflow.jpeg" alt="Blood Flow and Medicine" style="object-fit:cover;display:none;" onload="this.style.display='block';this.nextElementSibling.style.display='none';" />
+                <span>📷 <span class="mono" style="font-size:0.75rem;">bloodflow.jpeg</span></span>
+              </div>
+              <h3 id="sec1-s08-c2-t" style="font-size:1.25rem;flex-shrink:0;">Blood Flow &amp; Medicine</h3>
+              <p id="sec1-s08-c2-p" style="font-size:1.05rem;line-height:1.25;flex-shrink:0;">Arterial flow &amp; stent design.</p>
+            </div>
+            <div class="card-white fragment" id="sec1-s08-c3" data-order="5" style="grid-column:1 / -1;display:flex;flex-direction:column;gap:0.35rem;padding:0.65rem;min-height:0;overflow:hidden;">
+              <div class="img-placeholder" data-asset-name="weather" style="position:relative;overflow:hidden;flex:1;min-height:0;width:100%;">
+                <img src="./assets/weather.jpeg" alt="Weather and Climate" style="object-fit:cover;display:none;" onload="this.style.display='block';this.nextElementSibling.style.display='none';" />
+                <span>📷 <span class="mono" style="font-size:0.75rem;">weather.jpeg</span></span>
+              </div>
+              <h3 id="sec1-s08-c3-t" style="font-size:1.25rem;flex-shrink:0;">Weather &amp; Climate</h3>
+              <p id="sec1-s08-c3-p" style="font-size:1.05rem;line-height:1.25;flex-shrink:0;">Cyclones, monsoons &amp; global forecasting.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 9: One Math, Completely Different Worlds -->
+    <section class="slide" data-section="section1" id="sec1-slide-09" data-slide="09">
+      <header class="slide-header" id="sec1-s09-header">
+        <div class="eyebrow" id="sec1-s09-eyebrow">1.1 PHYSICAL MODELS • UNIVERSALITY</div>
+        <h2 class="slide-title" id="sec1-s09-title">One Math, Completely Different Worlds</h2>
+      </header>
+      <div class="slide-body grid-2-equal">
+        <div class="card" id="sec1-s09-card-a" style="display:grid;grid-template-rows:auto 115px minmax(140px,1fr) auto;gap:0.65rem;border-top:4px solid var(--accent-amber);min-height:0;overflow:hidden;">
+          <span class="badge badge-amber fragment" data-order="1" style="justify-self:start;align-self:center;">Finance • Black–Scholes</span>
+          <div class="eq-stage fragment" id="sec1-s09-eq-a" data-order="1" style="border-left-color:var(--accent-amber);background:#ffffff;padding:0.35rem;height:115px;justify-content:center;">
+            $$\frac{\partial V}{\partial t} + \frac{1}{2}\sigma^2 S^2 \frac{\partial^2 V}{\partial S^2} + rS\frac{\partial V}{\partial S} - rV = 0$$
+          </div>
+          <div class="img-placeholder fragment" data-order="1" data-asset-name="finance-options" style="position:relative;overflow:hidden;width:100%;height:100%;background:#f8f9fa;">
+            <img src="./assets/finance-options.png" alt="Financial Markets Option Pricing" style="width:100%;height:100%;object-fit:contain;display:none;" onload="this.style.display='block';this.nextElementSibling.style.display='none';" />
+            <span>📷 <span class="mono">assets/finance-options.png</span></span>
+          </div>
+          <ul class="keynote-list fragment" data-order="2" style="gap:0.45rem;">
+            <li id="sec1-s09-a1">Prices stock options using volatility ($\sigma$) &amp; interest rate ($r$); Nobel-winning backbone of global risk management.</li>
+            <li id="sec1-s09-a2"><span class="badge badge-amber">Plot Twist</span> With a change of variables, this transforms <em>directly into the Heat Equation</em>!</li>
+          </ul>
+        </div>
+
+        <div class="card" id="sec1-s09-card-b" style="display:grid;grid-template-rows:auto 115px minmax(140px,1fr) auto;gap:0.65rem;border-top:4px solid var(--accent-primary);min-height:0;overflow:hidden;">
+          <span class="badge fragment" data-order="3" style="justify-self:start;align-self:center;">Electromagnetism • Maxwell's Equations</span>
+          <div class="eq-stage fragment" id="sec1-s09-eq-b" data-order="3" style="background:#ffffff;padding:0.35rem;height:115px;justify-content:center;">
+            $$\begin{aligned}
+            \nabla \cdot \mathbf{E} &= \frac{\rho}{\varepsilon_0}, & \nabla \times \mathbf{E} &= -\frac{\partial \mathbf{B}}{\partial t} \\
+            \nabla \cdot \mathbf{B} &= 0, & \nabla \times \mathbf{B} &= \mu_0 \mathbf{J} + \mu_0 \varepsilon_0 \frac{\partial \mathbf{E}}{\partial t}
+            \end{aligned}$$
+          </div>
+          <div class="img-placeholder fragment" data-order="3" data-asset-name="maxwell-5g" style="position:relative;overflow:hidden;width:100%;height:100%;background:#f8f9fa;">
+            <img src="./assets/maxwell-5g.jpeg" alt="5G Antenna EM Wave" style="width:100%;height:100%;object-fit:contain;display:none;" onload="this.style.display='block';this.nextElementSibling.style.display='none';" />
+            <span>📷 <span class="mono">assets/maxwell-5g.jpeg</span></span>
+          </div>
+          <ul class="keynote-list fragment" data-order="4" style="gap:0.45rem;">
+            <li id="sec1-s09-b1">Unifies electric ($\mathbf{E}$) &amp; magnetic ($\mathbf{B}$) fields; predicts electromagnetic waves traveling at light speed.</li>
+            <li id="sec1-s09-b2"><strong>Applications:</strong> Wi-Fi, 5G antennas, smartphones, radar &amp; hospital MRI scanners.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 10: Computational Modelling — When Physics Isn't Handed to Us -->
+    <section class="slide" data-section="section1" id="sec1-slide-10" data-slide="10" data-sim="./sims/bacteria-ode-sim.js">
+      <header class="slide-header" id="sec1-s10-header">
+        <div class="eyebrow" id="sec1-s10-eyebrow">1.2 COMPUTATIONAL MODELLING • MODEL SELECTION</div>
+        <h2 class="slide-title fragment" id="sec1-s10-title" data-order="1">When Physics Isn't Handed to Us</h2>
+      </header>
+      <div class="slide-body" style="gap: 0.7rem;">
+        <p class="fragment" id="sec1-s10-narrative" data-order="2" style="font-size:var(--fs-main);">
+          In biology, epidemics, and battery aging, <strong>no textbook equation is handed to us</strong>—we observe noisy data, propose candidate terms, and solve numerically to test if our model predicts reality.
+        </p>
+        <div class="eq-stage fragment" id="sec1-s10-ode-equation" data-order="4" style="padding: 0.4rem 1.2rem;">
+          <div id="sec1-bacteria-ode-math">
+            $$\frac{dP}{dt} = \color{#188038}{r\,P} \;-\; \color{#E37400}{\frac{r}{K}\,P^2} \;-\; \color{#D93025}{d\,P}$$
+          </div>
+        </div>
+        <div class="sim-panel grid-45-55" id="sec1-sim-slide-10" style="flex:1;min-height:0;gap:1.25rem;">
+          <div class="card-white sim-panel fragment" id="sec1-s10-petri-panel" data-order="3" style="padding:0.85rem;"></div>
+          <div class="card-white sim-panel fragment" id="sec1-s10-solver-panel" data-order="5" style="padding:0.85rem;gap:0.55rem;"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 11: Enter Machine Learning — Classical Physics vs. ML -->
+    <section class="slide" data-section="section1" id="sec1-slide-11" data-slide="11" data-sim="./sims/ml-flow-anim.js">
+      <header class="slide-header" id="sec1-s11-header">
+        <div class="eyebrow" id="sec1-s11-eyebrow">1.3 MACHINE LEARNING • LEARNING FROM DATA</div>
+        <h2 class="slide-title" id="sec1-s11-title">Classical Physics vs. Machine Learning</h2>
+      </header>
+      <div class="slide-body" style="gap: 1rem;">
+        <div id="sec1-sim-slide-11" class="grid-2-equal" style="flex: 1.35; min-height: 0;">
+          <div id="sec1-s11-phys-slot" class="fragment" data-order="1" style="display:flex;min-height:0;"></div>
+          <div id="sec1-s11-ml-slot" class="fragment" data-order="2" style="display:flex;min-height:0;"></div>
+        </div>
+        <div class="fragment" id="sec1-s11-paradigms" data-order="3" style="display:flex;flex-direction:column;gap:0.45rem;flex-shrink:0;">
+          <div style="font-family:var(--font-display);font-weight:700;font-size:var(--fs-notes);color:var(--text-secondary);">ML IS NOT JUST CHATGPT — FOUR CORE PARADIGMS</div>
+          <div class="grid-4-cols">
+            <div class="card-white" style="border-top:3px solid var(--accent-primary);padding:0.75rem;">
+              <h3 id="sec1-s11-p1-t" style="font-size:1.05rem;">Supervised Learning</h3>
+              <p id="sec1-s11-p1-p" style="font-size:var(--fs-notes);margin-top:0.2rem;">Prices, spam &amp; fault prediction from labeled data.</p>
+            </div>
+            <div class="card-white" style="border-top:3px solid var(--accent-amber);padding:0.75rem;">
+              <h3 id="sec1-s11-p2-t" style="font-size:1.05rem;">Unsupervised Learning</h3>
+              <p id="sec1-s11-p2-p" style="font-size:var(--fs-notes);margin-top:0.2rem;">Hidden patterns, anomalies &amp; clusters without labels.</p>
+            </div>
+            <div class="card-white" style="border-top:3px solid var(--accent-green);padding:0.75rem;">
+              <h3 id="sec1-s11-p3-t" style="font-size:1.05rem;">Reinforcement Learning</h3>
+              <p id="sec1-s11-p3-p" style="font-size:var(--fs-notes);margin-top:0.2rem;">Robotics, games &amp; chip layout via trial and reward.</p>
+            </div>
+            <div class="card-white" style="border-top:3px solid var(--accent-red);padding:0.75rem;">
+              <h3 id="sec1-s11-p4-t" style="font-size:1.05rem;">Deep Learning &amp; GenAI</h3>
+              <p id="sec1-s11-p4-p" style="font-size:var(--fs-notes);margin-top:0.2rem;">Vision, speech translation &amp; large language models.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 12: High Performance Computing (HPC) -->
+    <section class="slide" data-section="section1" id="sec1-slide-12" data-slide="12">
+      <header class="slide-header" id="sec1-s12-header">
+        <div class="eyebrow" id="sec1-s12-eyebrow">1.4 COMPUTATIONAL WORKLOADS • SCALE</div>
+        <h2 class="slide-title" id="sec1-s12-title">Why One Computer Isn't Enough: High Performance Computing</h2>
+      </header>
+      <div class="slide-body grid-48-52" style="align-items: center;">
+        <ul class="keynote-list">
+          <li class="fragment" id="sec1-s12-b1" data-order="1">
+            <strong>Billions to Trillions of Data Points:</strong> Weather and aerodynamics meshes span <strong>Terabytes of memory</strong>—months on 1 CPU vs. hours on a supercomputer.
+          </li>
+          <li class="fragment" id="sec1-s12-b2" data-order="2">
+            <strong>Distributed &amp; Efficient Algorithms:</strong> Splitting problems across hundreds or thousands of computers with communication-efficient parallel solvers.
+          </li>
+          <li class="fragment" id="sec1-s12-b3" data-order="3">
+            <strong>Adapting to Modern Hardware:</strong> Tailoring algorithms to <strong>GPUs</strong>, multi-core CPUs, high-speed interconnects, and memory hierarchies.
+          </li>
+        </ul>
+
+        <div class="fragment" id="sec1-s12-diagram" data-order="4" style="display:flex;align-items:center;justify-content:center;height:100%;min-height:0;">
+          <svg viewBox="0 0 540 430" style="width:100%;max-height:100%;height:auto;" role="img" aria-label="High Performance Computing Triangle">
+            <line x1="270" y1="98" x2="115" y2="310" stroke="#dadce0" stroke-width="2.5" />
+            <line x1="115" y1="348" x2="425" y2="348" stroke="#dadce0" stroke-width="2.5" />
+            <line x1="425" y1="310" x2="270" y2="98" stroke="#dadce0" stroke-width="2.5" />
+
+            <rect x="155" y="212" width="230" height="58" rx="12" fill="#e8f0fe" stroke="#1a73e8" stroke-width="2" />
+            <text x="270" y="238" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="16" font-weight="700" fill="#1a73e8">High Performance</text>
+            <text x="270" y="259" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="16" font-weight="700" fill="#1a73e8">Computing (HPC)</text>
+
+            <rect x="155" y="22" width="230" height="74" rx="12" fill="#ffffff" stroke="#d93025" stroke-width="2.5" />
+            <text x="270" y="53" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="15" font-weight="700" fill="#202124">Massive Problem Scale</text>
+            <text x="270" y="76" text-anchor="middle" font-family="Roboto, sans-serif" font-size="13" fill="#5f6368">Billions–Trillions of points</text>
+
+            <rect x="16" y="310" width="206" height="74" rx="12" fill="#ffffff" stroke="#188038" stroke-width="2.5" />
+            <text x="119" y="341" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="15" font-weight="700" fill="#202124">Parallel Algorithms</text>
+            <text x="119" y="364" text-anchor="middle" font-family="Roboto, sans-serif" font-size="13" fill="#5f6368">Distributed across clusters</text>
+
+            <rect x="318" y="310" width="206" height="74" rx="12" fill="#ffffff" stroke="#e37400" stroke-width="2.5" />
+            <text x="421" y="341" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="15" font-weight="700" fill="#202124">Hardware Optimization</text>
+            <text x="421" y="364" text-anchor="middle" font-family="Roboto, sans-serif" font-size="13" fill="#5f6368">GPUs, Memory &amp; Fabrics</text>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 13: Distributed Computing in AI — Scale & Cost Lab -->
+    <section class="slide" data-section="section1" id="sec1-slide-13" data-slide="13" data-sim="./sims/llm-cost-calc.js">
+      <header class="slide-header" id="sec1-s13-header">
+        <div class="eyebrow" id="sec1-s13-eyebrow">1.5 HPC IN ARTIFICIAL INTELLIGENCE</div>
+        <h2 class="slide-title" id="sec1-s13-title">AI Runs on Distributed Computing Too</h2>
+      </header>
+      <div class="slide-body" style="gap: 0.75rem;">
+        <div class="card fragment" id="sec1-s13-narrative" data-order="1" style="background: var(--bg-tint-blue); border-color: #aecbfa; padding: 0.65rem 1.1rem; flex-shrink: 0;">
+          <p id="sec1-s13-narrative-p" style="font-size:var(--fs-notes);color:var(--text-primary);">
+            Modern AI hits the <strong>exact same memory and compute walls</strong> as weather &amp; aerodynamics—e.g., <strong>GPT-3 (175B params)</strong> needs <strong>~350 GB</strong> just to load weights (5–10 GPUs before training even begins).
+          </p>
+        </div>
+        <div class="card sim-panel fragment" id="sec1-sim-slide-13" data-order="2" style="flex:1;min-height:0;"></div>
+      </div>
+    </section>
+
+    <!-- SLIDE 14: Graphical PINN Parameter Estimation -->
+    <section class="slide" data-section="section1" id="sec1-slide-14" data-slide="14">
+      <header class="slide-header" id="sec1-s14-header">
+        <div class="eyebrow" id="sec1-s14-eyebrow">1.6 CONVERGENCE • SCIENTIFIC MACHINE LEARNING</div>
+        <h2 class="slide-title" id="sec1-s14-title">What Happens When ML Interacts with Computational Sciences?</h2>
+      </header>
+      <div class="slide-body" style="gap: 0.85rem;">
+        <p class="fragment" id="sec1-s14-narrative" data-order="1" style="font-size: var(--fs-main);">
+          Combining <strong>Domain Physics + Machine Learning + HPC</strong> creates <strong>Scientific Machine Learning (SciML)</strong>—allowing neural networks to learn solutions <em>and</em> discover unknown physical parameters automatically.
+        </p>
+
+        <div style="display:grid;grid-template-columns:1fr 1.55fr 1fr;gap:var(--grid-gap);flex:1;min-height:0;align-items:stretch;">
+          <!-- Stage 1: Lab Observation -->
+          <div class="card-white fragment" id="sec1-s14-col1" data-order="2" style="display:flex;flex-direction:column;justify-content:space-between;gap:0.5rem;border-top:4px solid var(--accent-green);">
+            <h3 style="font-size:var(--fs-subtitle);color:var(--accent-green);">1. Lab Observation</h3>
+            <div style="flex:1;display:flex;align-items:center;justify-content:center;min-height:0;">
+              <svg viewBox="0 0 240 200" style="width:100%;max-height:100%;height:auto;" role="img" aria-label="Lab Petri Dish and Noisy Data">
+                <circle cx="52" cy="52" r="38" fill="#f8f9fa" stroke="#bdc1c6" stroke-width="2" />
+                <circle cx="42" cy="45" r="4" fill="#188038" /><circle cx="58" cy="40" r="4.5" fill="#188038" />
+                <circle cx="50" cy="62" r="4" fill="#188038" /><circle cx="65" cy="58" r="3.5" fill="#188038" />
+                <circle cx="38" cy="60" r="3.5" fill="#188038" />
+                <text x="52" y="106" text-anchor="middle" font-family="Roboto, sans-serif" font-size="12" font-weight="600" fill="#5f6368">Slide 10 Petri Dish</text>
+
+                <line x1="115" y1="155" x2="225" y2="155" stroke="#5f6368" stroke-width="1.5" />
+                <line x1="115" y1="25" x2="115" y2="155" stroke="#5f6368" stroke-width="1.5" />
+                <circle cx="128" cy="140" r="4" fill="#d93025" />
+                <circle cx="145" cy="122" r="4" fill="#d93025" />
+                <circle cx="162" cy="95" r="4" fill="#d93025" />
+                <circle cx="180" cy="64" r="4" fill="#d93025" />
+                <circle cx="198" cy="50" r="4" fill="#d93025" />
+                <circle cx="215" cy="46" r="4" fill="#d93025" />
+                <text x="170" y="176" text-anchor="middle" font-family="Roboto, sans-serif" font-size="12" font-weight="600" fill="#d93025">Noisy P_obs(t)</text>
+              </svg>
+            </div>
+            <p style="font-size:var(--fs-notes);">Sparse, noisy measurements from experiment.</p>
+          </div>
+
+          <!-- Stage 2: PINN Centerpiece -->
+          <div class="card fragment" id="sec1-s14-col2" data-order="3" style="display:flex;flex-direction:column;justify-content:space-between;gap:0.45rem;border-top:4px solid var(--accent-primary);">
+            <h3 style="font-size:var(--fs-subtitle);color:var(--accent-primary);text-align:center;">2. Physics-Informed Neural Network</h3>
+            <div style="background:#ffffff;border:1px solid var(--border-color);border-radius:8px;padding:0.35rem 0.6rem;text-align:center;font-size:var(--fs-notes);">
+              <span class="mono" style="font-weight:700;color:var(--text-primary);">dP/dt = <span style="color:var(--accent-green);">r</span>P − (<span style="color:var(--accent-amber);">r/K</span>)P² − <span style="color:var(--accent-red);">d</span>P</span>
+              <span style="margin-left:0.4rem;color:var(--text-secondary);">(Unknown: r, K, d)</span>
+            </div>
+            <div style="flex:1;display:flex;align-items:center;justify-content:center;min-height:0;">
+              <svg viewBox="0 0 380 185" style="width:100%;max-height:100%;height:auto;" role="img" aria-label="PINN Data and Physics Loss Loop">
+                <defs>
+                  <marker id="sec1-pinn-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                    <path d="M 0 1 L 10 5 L 0 9 z" fill="#5f6368" />
+                  </marker>
+                </defs>
+                <!-- Input t -->
+                <circle cx="44" cy="68" r="18" fill="#ffffff" stroke="#1a73e8" stroke-width="2.2" />
+                <text x="44" y="73" text-anchor="middle" font-family="Roboto Mono, monospace" font-size="13" font-weight="700" fill="#202124">t</text>
+                <text x="44" y="102" text-anchor="middle" font-family="Roboto, sans-serif" font-size="11" fill="#5f6368">Time</text>
+
+                <!-- Hidden Layers -->
+                <g stroke="#bdc1c6" stroke-width="1">
+                  <line x1="62" y1="68" x2="128" y2="38" /><line x1="62" y1="68" x2="128" y2="68" /><line x1="62" y1="68" x2="128" y2="98" />
+                  <line x1="146" y1="38" x2="212" y2="38" /><line x1="146" y1="38" x2="212" y2="68" /><line x1="146" y1="38" x2="212" y2="98" />
+                  <line x1="146" y1="68" x2="212" y2="38" /><line x1="146" y1="68" x2="212" y2="68" /><line x1="146" y1="68" x2="212" y2="98" />
+                  <line x1="146" y1="98" x2="212" y2="38" /><line x1="146" y1="98" x2="212" y2="68" /><line x1="146" y1="98" x2="212" y2="98" />
+                  <line x1="230" y1="38" x2="296" y2="68" /><line x1="230" y1="68" x2="296" y2="68" /><line x1="230" y1="98" x2="296" y2="68" />
+                </g>
+                <circle cx="137" cy="38" r="9" fill="#e8f0fe" stroke="#1a73e8" stroke-width="1.5" />
+                <circle cx="137" cy="68" r="9" fill="#e8f0fe" stroke="#1a73e8" stroke-width="1.5" />
+                <circle cx="137" cy="98" r="9" fill="#e8f0fe" stroke="#1a73e8" stroke-width="1.5" />
+                <circle cx="221" cy="38" r="9" fill="#e6f4ea" stroke="#188038" stroke-width="1.5" />
+                <circle cx="221" cy="68" r="9" fill="#e6f4ea" stroke="#188038" stroke-width="1.5" />
+                <circle cx="221" cy="98" r="9" fill="#e6f4ea" stroke="#188038" stroke-width="1.5" />
+
+                <!-- Output P_hat -->
+                <circle cx="318" cy="68" r="20" fill="#ffffff" stroke="#188038" stroke-width="2.2" />
+                <text x="318" y="73" text-anchor="middle" font-family="Roboto Mono, monospace" font-size="13" font-weight="700" fill="#202124">P̂(t)</text>
+
+                <!-- Loss Boxes -->
+                <rect x="42" y="130" width="136" height="38" rx="7" fill="#e8f0fe" stroke="#1a73e8" stroke-width="1.5" />
+                <text x="110" y="153" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="12" font-weight="700" fill="#1a73e8">Data Loss (vs Lab)</text>
+
+                <rect x="200" y="130" width="144" height="38" rx="7" fill="#fef7e0" stroke="#e37400" stroke-width="1.5" />
+                <text x="272" y="153" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="12" font-weight="700" fill="#e37400">Physics Loss (ODE)</text>
+
+                <path d="M 318 88 L 318 114 L 110 114 L 110 126" fill="none" stroke="#1a73e8" stroke-width="1.5" marker-end="url(#sec1-pinn-arr)" />
+                <path d="M 318 88 L 318 114 L 272 114 L 272 126" fill="none" stroke="#e37400" stroke-width="1.5" marker-end="url(#sec1-pinn-arr)" />
+              </svg>
+            </div>
+            <p style="font-size:var(--fs-notes);text-align:center;">Backpropagation optimizes NN weights &amp; <strong>(r, K, d)</strong> jointly.</p>
+          </div>
+
+          <!-- Stage 3: Discovered Solution -->
+          <div class="card-white fragment" id="sec1-s14-col3" data-order="4" style="display:flex;flex-direction:column;justify-content:space-between;gap:0.5rem;border-top:4px solid var(--accent-amber);">
+            <h3 style="font-size:var(--fs-subtitle);color:var(--accent-amber);">3. Discovered Solution</h3>
+            <div style="flex:1;display:flex;align-items:center;justify-content:center;min-height:0;">
+              <svg viewBox="0 0 220 140" style="width:100%;max-height:100%;height:auto;" role="img" aria-label="Fitted Curve Matching Lab Data">
+                <line x1="25" y1="115" x2="200" y2="115" stroke="#5f6368" stroke-width="1.5" />
+                <line x1="25" y1="15" x2="25" y2="115" stroke="#5f6368" stroke-width="1.5" />
+                <path d="M 28 108 Q 75 96 110 60 T 195 28" fill="none" stroke="#1a73e8" stroke-width="3" />
+                <circle cx="40" cy="103" r="4" fill="#d93025" />
+                <circle cx="72" cy="87" r="4" fill="#d93025" />
+                <circle cx="105" cy="64" r="4" fill="#d93025" />
+                <circle cx="140" cy="40" r="4" fill="#d93025" />
+                <circle cx="178" cy="30" r="4" fill="#d93025" />
+                <text x="115" y="132" text-anchor="middle" font-family="Roboto, sans-serif" font-size="12" font-weight="600" fill="#1a73e8">Fitted P̂(t) Curve</text>
+              </svg>
+            </div>
+            <div style="display:flex;flex-wrap:wrap;gap:0.35rem;justify-content:center;">
+              <span class="badge badge-green mono">r ≈ 0.58</span>
+              <span class="badge badge-amber mono">K ≈ 85</span>
+              <span class="badge badge-red mono">d ≈ 0.08</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="card fragment" id="sec1-s14-bridge" data-order="5" style="background: var(--bg-tint-blue); border-color: #aecbfa; display: flex; align-items: center; justify-content: space-between; padding: 0.65rem 1.2rem; flex-shrink: 0;">
+          <span style="font-family:var(--font-display);font-size:var(--fs-main);font-weight:700;color:var(--text-primary);">
+            SciML in practice: Physics-Informed Neural Networks (PINNs), Neural Operators &amp; AI-Accelerated Simulators.
+          </span>
+          <span class="badge" style="background:#ffffff;white-space:nowrap;">Next: Section 02 — Linear Algebra &amp; Matrix Solvers →</span>
+        </div>
+      </div>
+    </section>
