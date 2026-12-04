@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Course Hub — NumeriML</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@500;700&family=Roboto+Mono:wght@400;500;700&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./css/config.css" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { background: #f8f9fa; color: #202124; font-family: var(--font-body, 'Roboto', sans-serif); line-height: 1.5; }
+    .top-nav { background: #ffffff; border-bottom: 1px solid #dadce0; padding: 0.8rem 2rem; display: flex; justify-content: space-between; align-items: center; }
+    .brand { font-family: var(--font-display, 'DM Sans', sans-serif); font-weight: 700; font-size: 1.3rem; color: #202124; text-decoration: none; }
+    .container { max-width: 1120px; margin: 0 auto; padding: 1.5rem 1.5rem 3.5rem; display: flex; flex-direction: column; gap: 1.25rem; }
+    .card { background: #ffffff; border: 1px solid #dadce0; border-radius: 14px; padding: 1.25rem 1.5rem; }
+    .btn { display: inline-flex; align-items: center; gap: 0.35rem; padding: 0.5rem 1rem; border-radius: 8px; border: 1px solid #dadce0; background: #ffffff; color: #202124; font-family: var(--font-display, sans-serif); font-weight: 700; font-size: 0.9rem; text-decoration: none; cursor: pointer; }
+    .btn-primary { background: #1a73e8; border-color: #1a73e8; color: #ffffff; }
+    .btn.active { background: #1a73e8; border-color: #1a73e8; color: #ffffff; }
+    .badge { font-family: var(--font-mono, monospace); font-size: 0.76rem; font-weight: 700; padding: 0.18rem 0.55rem; border-radius: 999px; background: #e8f0fe; color: #174ea6; }
+    .badge-green { background: #e6f4ea; color: #188038; }
+    .badge-amber { background: #fef7e0; color: #b06000; }
+    .badge-red { background: #fce8e6; color: #c5221f; }
+    .mod-list { display: flex; flex-direction: column; gap: 0.65rem; }
+    .mod-row { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 0.85rem 1rem; border: 1px solid #dadce0; border-radius: 10px; background: #ffffff; flex-wrap: wrap; }
+    .mod-row.locked { background: #f8f9fa; opacity: 0.8; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+    th, td { text-align: left; padding: 0.6rem 0.75rem; border-bottom: 1px solid #e8eaed; }
+    th { font-size: 0.78rem; text-transform: uppercase; color: #5f6368; }
+    .stars { display: flex; gap: 0.35rem; font-size: 1.8rem; cursor: pointer; user-select: none; }
+    .star { color: #dadce0; transition: color 0.12s; }
+    .star.on { color: #fbbc04; }
+  </style>
+</head>
+<body>
+  <header class="top-nav">
+    <a href="./" class="brand">← NumeriML Home</a>
+    <div id="user-pill" style="display:flex;align-items:center;gap:0.6rem;"></div>
+  </header>
+
+  <main class="container">
+    <!-- Course Banner -->
+    <section class="card" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem;">
+      <div style="max-width:720px;">
+        <div style="display:flex;gap:0.45rem;margin-bottom:0.4rem;">
+          <span class="badge" id="co-cohort">Cohort</span>
+          <span class="badge badge-green" id="co-rating">★ —</span>
+        </div>
+        <h1 id="co-title" style="font-family:var(--font-display,sans-serif);font-size:1.75rem;margin-bottom:0.3rem;">Loading Course...</h1>
+        <p id="co-desc" style="color:#5f6368;font-size:0.95rem;"></p>
+      </div>
+      <a id="co-launch-btn" href="./course.html" class="btn btn-primary" style="padding:0.7rem 1.3rem;font-size:1rem;">Launch Fullscreen Presentation →</a>
+    </section>
+
+    <!-- Curriculum & Labs -->
+    <section class="card">
+      <h2 style="font-family:var(--font-display,sans-serif);font-size:1.25rem;margin-bottom:0.85rem;">Curriculum &amp; Hands-On Labs</h2>
+      <div id="co-modules" class="mod-list"></div>
+    </section>
+
+    <!-- Live Leaderboards -->
+    <section class="card">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.6rem;margin-bottom:0.85rem;">
+        <h2 style="font-family:var(--font-display,sans-serif);font-size:1.25rem;">Live Leaderboards</h2>
+        <div style="display:flex;gap:0.4rem;align-items:center;flex-wrap:wrap;">
+          <button type="button" class="btn active" id="lb-scope-all">All Students</button>
+          <button type="button" class="btn" id="lb-scope-grp">My Cohort Group</button>
+          <button type="button" class="btn" id="lb-clear-btn" style="display:none;border-color:#d93025;color:#d93025;">Clear Leaderboard</button>
+        </div>
+      </div>
+      <div id="lb-tabs" style="display:flex;gap:0.45rem;flex-wrap:wrap;margin-bottom:0.85rem;"></div>
+      <div style="overflow-x:auto;">
+        <table>
+          <thead>
+            <tr>
+              <th>Rank</th>
+              <th>Student</th>
+              <th>Program &amp; Discipline</th>
+              <th>Best Score</th>
+              <th>Benchmarks</th>
+              <th>Submitted</th>
+            </tr>
+          </thead>
+          <tbody id="lb-body">
+            <tr><td colspan="6" style="text-align:center;color:#5f6368;">Loading leaderboard...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 5-Star Course Feedback -->
+    <section class="card" id="review-section">
+      <h2 style="font-family:var(--font-display,sans-serif);font-size:1.25rem;margin-bottom:0.3rem;">5-Star Course Review (Unlocks Final Lab)</h2>
+      <p style="font-size:0.9rem;color:#5f6368;margin-bottom:0.75rem;">Share your workshop feedback to unlock the final capstone lab.</p>
+      <div class="stars" id="star-picker">
+        <span class="star" data-v="1">★</span>
+        <span class="star" data-v="2">★</span>
+        <span class="star" data-v="3">★</span>
+        <span class="star" data-v="4">★</span>
+        <span class="star" data-v="5">★</span>
+      </div>
+      <textarea id="rev-text" rows="3" placeholder="What did you learn or enjoy most?" style="width:100%;margin:0.65rem 0;padding:0.65rem;border:1px solid #dadce0;border-radius:8px;font-family:inherit;font-size:0.95rem;"></textarea>
+      <div style="display:flex;align-items:center;gap:0.8rem;">
+        <button type="button" class="btn btn-primary" id="rev-submit">Submit Review &amp; Unlock Final Lab</button>
+        <span id="rev-msg" style="font-size:0.88rem;font-weight:600;"></span>
+      </div>
+    </section>
+  </main>
+
+  <script type="module">
+    const courseId = new URLSearchParams(window.location.search).get('course') || 'math-modeling-01';
+    let currentUser = null;
+    let activeLabTab = 'combined';
+    let activeScope = 'all';
+    let selectedRating = 0;
+
+    async function loadHub() {
+      const meRes = await fetch('/api/auth/me');
+      if (!meRes.ok) { window.location.href = `./login.html?next=${encodeURIComponent(location.pathname + location.search)}`; return; }
+      const { user, groups } = await meRes.json();
+      currentUser = user;
+      document.getElementById('user-pill').innerHTML = `
+        <span style="font-weight:700;font-size:0.9rem;">${user.full_name} (@${user.username_display})</span>
+        ${user.role === 'admin' ? '<a href="./admin.html" class="btn" style="padding:0.35rem 0.7rem;">Admin</a>' : ''}
+      `;
+      document.getElementById('co-cohort').textContent = groups.map((g) => g.registration_code).join(', ') || 'Enrolled';
+      if (user.role === 'admin') document.getElementById('lb-clear-btn').style.display = 'inline-flex';
+
+      const cRes = await fetch(`/api/courses/${encodeURIComponent(courseId)}`);
+      if (!cRes.ok) { document.getElementById('co-title').textContent = 'Access Denied or Course Not Found'; return; }
+      const { course, modules, hasReviewed, myReview, avgRating, reviewCount } = await cRes.json();
+
+      document.getElementById('co-title').textContent = course.title;
+      document.getElementById('co-desc').textContent = course.description || course.subtitle || '';
+      document.getElementById('co-rating').textContent = `★ ${avgRating.toFixed(1)} (${reviewCount} reviews)`;
+      document.getElementById('co-launch-btn').href = `./course.html?course=${encodeURIComponent(courseId)}`;
+
+      // Render modules
+      const modHost = document.getElementById('co-modules');
+      modHost.innerHTML = modules.map((m) => {
+        const locked = m.requires_review && !hasReviewed && user.role !== 'admin';
+        const href = m.module_type === 'lab' && m.standalone_path
+          ? `${m.standalone_path}?course=${encodeURIComponent(courseId)}&lab=${encodeURIComponent(m.id)}`
+          : `./course.html?course=${encodeURIComponent(courseId)}&section=${encodeURIComponent(m.id)}`;
+        return `
+          <div class="mod-row ${locked ? 'locked' : ''}">
+            <div>
+              <span class="badge ${m.module_type === 'lab' ? 'badge-green' : ''}">${m.code_label}</span>
+              <strong style="margin-left:0.5rem;">${m.title}</strong>
+            </div>
+            ${locked
+              ? '<span class="badge badge-amber">Locked — Complete 5-Star Review below to unlock</span>'
+              : `<a href="${href}" class="btn btn-primary" style="padding:0.4rem 0.85rem;">${m.module_type === 'lab' ? 'Open Lab →' : 'Open Slides →'}</a>`}
+          </div>
+        `;
+      }).join('');
+
+      // Leaderboard tabs
+      const labs = modules.filter((m) => m.module_type === 'lab');
+      const tabsHost = document.getElementById('lb-tabs');
+      tabsHost.innerHTML = `
+        <button type="button" class="btn ${activeLabTab === 'combined' ? 'active' : ''}" data-ltab="combined">Combined Course Leaderboard</button>
+        ${labs.map((l) => `<button type="button" class="btn ${activeLabTab === l.id ? 'active' : ''}" data-ltab="${l.id}">${l.code_label}: ${l.title}</button>`).join('')}
+      `;
+      tabsHost.querySelectorAll('[data-ltab]').forEach((b) => {
+        b.addEventListener('click', () => {
+          activeLabTab = b.dataset.ltab;
+          tabsHost.querySelectorAll('[data-ltab]').forEach((x) => x.classList.toggle('active', x === b));
+          loadLeaderboard();
+        });
+      });
+
+      if (myReview) {
+        selectedRating = myReview.rating;
+        paintStars(selectedRating);
+        document.getElementById('rev-text').value = myReview.feedback;
+      }
+
+      loadLeaderboard();
+    }
+
+    async function loadLeaderboard() {
+      const res = await fetch(`/api/leaderboards?courseId=${encodeURIComponent(courseId)}&labId=${encodeURIComponent(activeLabTab)}&scope=${activeScope}`);
+      const { rows = [] } = await res.json();
+      const tbody = document.getElementById('lb-body');
+      if (rows.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="6" style="text-align:center;color:#5f6368;">No submissions yet. Be the first!</td></tr>';
+        return;
+      }
+      tbody.innerHTML = rows.map((r, idx) => {
+        const medal = idx === 0 ? '🥇 #1' : idx === 1 ? '🥈 #2' : idx === 2 ? '🥉 #3' : `#${idx + 1}`;
+        return `
+          <tr>
+            <td class="mono" style="font-weight:700;">${medal}</td>
+            <td><strong>${r.full_name}</strong> <span class="mono" style="color:#5f6368;font-size:0.82rem;">@${r.username_display}</span></td>
+            <td>${r.program} ${r.discipline} '${String(r.graduation_year).slice(-2)}</td>
+            <td class="mono" style="font-weight:700;color:#1a73e8;">${Number(r.best_score).toFixed(1)} / 100</td>
+            <td class="mono">${r.passed_count} / ${r.total_benchmarks}</td>
+            <td style="color:#5f6368;font-size:0.82rem;">${new Date(r.submitted_at).toLocaleString()}</td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    function paintStars(n) {
+      document.querySelectorAll('#star-picker .star').forEach((s) => {
+        s.classList.toggle('on', Number(s.dataset.v) <= n);
+      });
+    }
+    document.querySelectorAll('#star-picker .star').forEach((s) => {
+      s.addEventListener('click', () => { selectedRating = Number(s.dataset.v); paintStars(selectedRating); });
+    });
+
+    document.getElementById('rev-submit').addEventListener('click', async () => {
+      const feedback = document.getElementById('rev-text').value.trim();
+      const msg = document.getElementById('rev-msg');
+      if (!selectedRating || !feedback) { msg.style.color = '#d93025'; msg.textContent = 'Please select 1–5 stars and write feedback.'; return; }
+      const res = await fetch('/api/reviews', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ courseId, rating: selectedRating, feedback })
+      });
+      if (res.ok) {
+        msg.style.color = '#188038';
+        msg.textContent = 'Review saved! Final lab unlocked.';
+        loadHub();
+      }
+    });
+
+    document.getElementById('lb-scope-all').addEventListener('click', (e) => {
+      activeScope = 'all';
+      e.target.classList.add('active'); document.getElementById('lb-scope-grp').classList.remove('active');
+      loadLeaderboard();
+    });
+    document.getElementById('lb-scope-grp').addEventListener('click', (e) => {
+      activeScope = 'group';
+      e.target.classList.add('active'); document.getElementById('lb-scope-all').classList.remove('active');
+      loadLeaderboard();
+    });
+
+    document.getElementById('lb-clear-btn').addEventListener('click', async () => {
+      if (!confirm(`Clear leaderboard for ${activeLabTab}?`)) return;
+      await fetch(`/api/admin/leaderboards?courseId=${encodeURIComponent(courseId)}&labId=${encodeURIComponent(activeLabTab)}`, { method: 'DELETE' });
+      loadLeaderboard();
+    });
+
+    loadHub();
+  </script>
+</body>
+</html>

@@ -1,7 +1,18 @@
 {
   "name": "numeriml",
-  "compatibility_date": "2026-12-04",
+  "main": "src/worker.js",
+  "compatibility_date": "2026-12-01",
   "assets": {
-    "directory": "./public"
+    "directory": "./public",
+    "binding": "ASSETS",
+    "run_worker_first": [
+      "/api/*",
+      "/course.html",
+      "/course-overview.html",
+      "/admin.html",
+      "/sections/*",
+      "/js/sims/*",
+      "/labs/*"
+    ]
   }
 }

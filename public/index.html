@@ -3,454 +3,161 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>NumeriML — Computational Math, HPC &amp; SciML</title>
+  <title>NumeriML — Interactive Computational Mathematics &amp; Engineering Labs</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@500;700&family=Roboto+Mono:wght@400;500;700&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="./css/config.css" />
   <style>
-    :root {
-      --portal-bg: var(--bg, #ffffff);
-      --portal-surface: var(--surface, #f8f9fa);
-      --portal-text: var(--ink, #1f2937);
-      --portal-muted: var(--muted, #5f6368);
-      --portal-accent: var(--accent, #1a73e8);
-      --portal-border: var(--border, #e5e7eb);
-    }
-
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; }
-
-    body {
-      font-family: var(--font-sans, system-ui, -apple-system, sans-serif);
-      background: var(--portal-bg);
-      color: var(--portal-text);
-      line-height: 1.6;
-      -webkit-font-smoothing: antialiased;
-    }
-
-    /* Top Nav */
-    .topbar {
-      background: rgba(255, 255, 255, 0.94);
-      backdrop-filter: blur(6px);
-      border-bottom: 1px solid var(--portal-border);
-      padding: 0.85rem 1.75rem;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      position: sticky;
-      top: 0;
-      z-index: 10;
-    }
-    .brand {
-      font-weight: 700;
-      font-size: 1.15rem;
-      letter-spacing: -0.02em;
-      color: var(--portal-text);
-      text-decoration: none;
-    }
-    .brand span { color: var(--portal-accent); }
-    .nav-actions { display: flex; gap: 0.65rem; align-items: center; }
-
-    /* Buttons */
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 0.4rem;
-      padding: 0.5rem 1rem;
-      border-radius: 8px;
-      font-size: 0.88rem;
-      font-weight: 600;
-      text-decoration: none;
-      cursor: pointer;
-      border: 1px solid transparent;
-      transition: background 0.15s ease, border-color 0.15s ease;
-    }
-    .btn-primary { background: var(--portal-accent); color: #fff; }
-    .btn-primary:hover { background: #1557b0; }
-    .btn-outline {
-      background: #fff;
-      color: var(--portal-text);
-      border-color: var(--portal-border);
-    }
-    .btn-outline:hover { background: var(--portal-surface); }
-
-    /* Layout */
-    .container { max-width: 880px; margin: 0 auto; padding: 3.5rem 1.5rem 5rem; }
-
-    /* Toned-Down Hero */
-    .hero { max-width: 660px; margin-bottom: 1.75rem; }
-    .eyebrow {
-      font-size: 0.76rem;
-      font-weight: 600;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: var(--portal-muted);
-      margin-bottom: 0.6rem;
-    }
-    .hero h1 {
-      font-size: clamp(1.85rem, 3.6vw, 2.45rem);
-      font-weight: 700;
-      letter-spacing: -0.025em;
-      line-height: 1.2;
-      margin-bottom: 0.85rem;
-    }
-    .hero p {
-      font-size: 1.02rem;
-      color: var(--portal-muted);
-    }
-
-    /* Minimalist Animated Wave Divider */
-    .wave-strip {
-      width: 100%;
-      height: 56px;
-      margin: 1.5rem 0 2.75rem;
-      display: block;
-    }
-
-    /* Mini-Workshops Section */
-    .section-title {
-      font-size: 0.85rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: var(--portal-muted);
-      margin-bottom: 1rem;
-    }
-
-    /* Expandable Workshop Card */
-    .course-card {
-      background: #fff;
-      border: 1px solid var(--portal-border);
-      border-radius: 12px;
-      overflow: hidden;
-      transition: border-color 0.2s ease, box-shadow 0.2s ease;
-    }
-    .course-card:hover {
-      border-color: #cfd6de;
-      box-shadow: 0 2px 12px rgba(0, 0, 0, 0.04);
-    }
-
-    .course-summary {
-      padding: 1.5rem 1.65rem;
-      cursor: pointer;
-    }
-    .course-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 1.25rem;
-      flex-wrap: wrap;
-      margin-bottom: 0.85rem;
-    }
-    .meta-tags {
-      display: flex;
-      gap: 0.5rem;
-      flex-wrap: wrap;
-      margin-bottom: 0.55rem;
-    }
-    .meta-tag {
-      font-size: 0.76rem;
-      font-weight: 600;
-      padding: 0.2rem 0.6rem;
-      border-radius: 6px;
-      background: var(--portal-surface);
-      border: 1px solid var(--portal-border);
-      color: var(--portal-muted);
-    }
-    .course-summary h2 {
-      font-size: 1.32rem;
-      letter-spacing: -0.015em;
-      margin-bottom: 0.35rem;
-    }
-    .course-desc {
-      color: var(--portal-muted);
-      font-size: 0.94rem;
-      max-width: 580px;
-    }
-
-    /* Progress Bar (Wired to Neon in Phase 4) */
-    .progress-wrap { min-width: 170px; padding-top: 0.2rem; }
-    .progress-label {
-      display: flex;
-      justify-content: space-between;
-      font-size: 0.78rem;
-      color: var(--portal-muted);
-      margin-bottom: 0.35rem;
-    }
-    .progress-track {
-      height: 6px;
-      background: #eceff2;
-      border-radius: 999px;
-      overflow: hidden;
-    }
-    .progress-fill {
-      height: 100%;
-      width: 0%;
-      background: var(--portal-accent);
-      transition: width 0.3s ease;
-    }
-
-    .course-actions {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 0.75rem;
-      padding-top: 1rem;
-      border-top: 1px solid #f1f3f4;
-    }
-    .chevron {
-      display: inline-block;
-      transition: transform 0.22s ease;
-      font-size: 0.8rem;
-    }
-    .course-card.is-open .chevron { transform: rotate(180deg); }
-
-    /* Smooth Expandable Drawer */
-    .course-drawer {
-      display: grid;
-      grid-template-rows: 0fr;
-      transition: grid-template-rows 0.26s ease;
-      background: var(--portal-surface);
-    }
-    .course-card.is-open .course-drawer {
-      grid-template-rows: 1fr;
-      border-top: 1px solid var(--portal-border);
-    }
-    .course-drawer-inner { overflow: hidden; }
-
-    /* Clean Titles-Only Section List */
-    .section-list {
-      list-style: none;
-      padding: 0.5rem 1.65rem 1.15rem;
-    }
-    .section-list li + li {
-      border-top: 1px solid var(--portal-border);
-    }
-    .section-link {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 1rem;
-      padding: 0.8rem 0.25rem;
-      text-decoration: none;
-      color: var(--portal-text);
-      font-size: 0.94rem;
-      font-weight: 500;
-      transition: color 0.15s ease;
-    }
-    .section-link:hover { color: var(--portal-accent); }
-    .section-code {
-      font-size: 0.78rem;
-      font-weight: 600;
-      color: var(--portal-muted);
-      min-width: 68px;
-      display: inline-block;
-    }
-    .section-arrow {
-      color: var(--portal-muted);
-      font-size: 0.88rem;
-    }
-    .section-link:hover .section-arrow { color: var(--portal-accent); }
-
-    @media (prefers-reduced-motion: reduce) {
-      .course-drawer, .chevron { transition: none; }
-    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { background: var(--bg-slide, #ffffff); color: var(--text-primary, #202124); font-family: var(--font-body, 'Roboto', sans-serif); line-height: 1.6; }
+    .portal-nav { position: sticky; top: 0; z-index: 100; background: rgba(255,255,255,0.95); backdrop-filter: blur(8px); border-bottom: 1px solid var(--border-color, #dadce0); padding: 0.85rem 2.2rem; display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+    .brand { font-family: var(--font-display, 'DM Sans', sans-serif); font-size: 1.45rem; font-weight: 700; color: #202124; text-decoration: none; display: flex; align-items: center; gap: 0.5rem; }
+    .brand-dot { width: 12px; height: 12px; border-radius: 50%; background: #1a73e8; display: inline-block; }
+    .nav-links { display: flex; align-items: center; gap: 1rem; flex-wrap: wrap; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 0.35rem; padding: 0.5rem 1rem; border-radius: 10px; border: 1px solid #dadce0; background: #ffffff; color: #202124; font-family: var(--font-display, 'DM Sans', sans-serif); font-weight: 700; font-size: 0.9rem; text-decoration: none; cursor: pointer; }
+    .btn:hover { border-color: #1a73e8; color: #1a73e8; }
+    .btn-primary { background: #1a73e8; border-color: #1a73e8; color: #ffffff; }
+    .btn-primary:hover { background: #1557b0; color: #ffffff; }
+    .badge { font-family: var(--font-mono, 'Roboto Mono', monospace); font-size: 0.78rem; font-weight: 700; padding: 0.22rem 0.6rem; border-radius: 999px; background: #e8f0fe; color: #174ea6; }
+    .hero { max-width: 1100px; margin: 0 auto; padding: 3.5rem 2rem 2.2rem; text-align: center; }
+    .hero-eyebrow { display: inline-block; background: #e8f0fe; color: #1a73e8; font-family: var(--font-mono, 'Roboto Mono', monospace); font-size: 0.82rem; font-weight: 700; padding: 0.28rem 0.8rem; border-radius: 999px; margin-bottom: 0.9rem; }
+    .hero h1 { font-family: var(--font-display, 'DM Sans', sans-serif); font-size: clamp(2rem, 3.8vw, 3rem); line-height: 1.15; margin-bottom: 0.85rem; }
+    .hero p { max-width: 720px; margin: 0 auto 1.6rem; font-size: 1.12rem; color: #5f6368; }
+    .catalog { max-width: 1100px; margin: 0 auto; padding: 1rem 2rem 4rem; }
+    .course-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 1.25rem; }
+    .course-card { background: #f8f9fa; border: 1px solid #dadce0; border-radius: 15px; padding: 1.5rem; display: flex; flex-direction: column; justify-content: space-between; gap: 1rem; }
+    .course-card h2 { font-family: var(--font-display, 'DM Sans', sans-serif); font-size: 1.45rem; margin-bottom: 0.3rem; }
+    .modal { position: fixed; inset: 0; background: rgba(32,33,36,0.45); display: none; align-items: center; justify-content: center; z-index: 200; padding: 1rem; }
+    .modal-card { background: #ffffff; border-radius: 14px; padding: 1.4rem; max-width: 420px; width: 100%; display: flex; flex-direction: column; gap: 0.85rem; }
+    .portal-footer { border-top: 1px solid #dadce0; padding: 1.4rem 2rem; text-align: center; font-size: 0.88rem; color: #5f6368; }
   </style>
 </head>
 <body>
-  <header class="topbar">
-    <a href="/" class="brand">Numeri<span>ML</span></a>
-    <nav class="nav-actions" id="auth-nav">
-      <!-- Phase 3 will replace these with active user session state -->
-      <a href="#mini-workshops" class="btn btn-outline">Mini-Workshops</a>
-      <button type="button" class="btn btn-primary" id="signin-btn">Sign In</button>
+  <header class="portal-nav">
+    <a href="./" class="brand"><span class="brand-dot"></span>NumeriML</a>
+    <nav class="nav-links">
+      <a href="#courses" style="text-decoration:none;color:#5f6368;font-weight:600;">Courses</a>
+      <div id="auth-nav" style="display:flex;align-items:center;gap:0.6rem;flex-wrap:wrap;">
+        <a href="./login.html" class="btn btn-primary">Sign In / Register</a>
+      </div>
     </nav>
   </header>
 
-  <main class="container">
+  <main>
     <section class="hero">
-      <div class="eyebrow">Interactive Learning</div>
-      <h1>Learn Computational Mathematics, HPC &amp; SciML Interactively</h1>
+      <span class="hero-eyebrow">INTERACTIVE ENGINEERING &amp; COMPUTATIONAL MATH</span>
+      <h1>Mathematical Modeling in the Real World</h1>
       <p>
-        Explore numerical methods, scientific machine learning, and high-performance computing concepts directly in your browser.
+        Explore interactive engineering simulations, live numerical solvers, and browser-based physics labs—connecting first-year calculus and linear algebra to real-world systems and machine learning.
       </p>
     </section>
 
-    <canvas class="wave-strip" id="ambient-wave" aria-hidden="true"></canvas>
-
-    <section id="mini-workshops">
-      <h2 class="section-title">Mini-Workshops</h2>
-
-      <article class="course-card" id="workshop-card" data-course-id="math-modeling-01">
-        <div class="course-summary" id="workshop-summary">
-          <div class="course-top">
-            <div>
-              <div class="meta-tags">
-                <span class="meta-tag">Duration: 3 Hours</span>
-                <span class="meta-tag">Level: Beginner</span>
-              </div>
-              <h2>Mathematical Modeling in the Real World</h2>
-              <p class="course-desc">
-                An entry-level session focused on putting practical, real-world engineering and AI applications behind core mathematical concepts.
-              </p>
-            </div>
-
-            <div class="progress-wrap">
-              <div class="progress-label">
-                <span>Progress</span>
-                <strong id="course-progress-pct">0%</strong>
-              </div>
-              <div class="progress-track">
-                <div class="progress-fill" id="course-progress-bar"></div>
-              </div>
-            </div>
+    <section class="catalog" id="courses">
+      <div id="courses-host" class="course-grid">
+        <div class="course-card">
+          <div>
+            <h2>Sign In to Access Your Workshop Courses</h2>
+            <p style="color:#5f6368;">Register with your college email and workshop cohort code (e.g. <code>NUMERI2026</code>) to unlock interactive slides, physics labs, and leaderboards.</p>
           </div>
-
-          <div class="course-actions">
-            <button type="button" class="btn btn-outline" id="toggle-sections" aria-expanded="false" aria-controls="workshop-drawer">
-              <span>View Sections</span>
-              <span class="chevron">&#9662;</span>
-            </button>
-            <a href="./course.html" class="btn btn-primary">Start Workshop &rarr;</a>
+          <div>
+            <a href="./login.html" class="btn btn-primary">Sign In / Student Registration →</a>
           </div>
         </div>
-
-        <div class="course-drawer" id="workshop-drawer">
-          <div class="course-drawer-inner">
-            <ul class="section-list">
-              <li>
-                <a class="section-link" href="./course.html?section=section1">
-                  <span><span class="section-code">Section 01</span>Introduction to Mathematical Modelling</span>
-                  <span class="section-arrow">&rarr;</span>
-                </a>
-              </li>
-              <li>
-                <a class="section-link" href="./course.html?section=section2">
-                  <span><span class="section-code">Section 02</span>Linear Algebra</span>
-                  <span class="section-arrow">&rarr;</span>
-                </a>
-              </li>
-              <li>
-                <a class="section-link" href="./course.html?section=section3">
-                  <span><span class="section-code">Section 03</span>Differential Equations &amp; Calculus in ML</span>
-                  <span class="section-arrow">&rarr;</span>
-                </a>
-              </li>
-              <li>
-                <a class="section-link" href="./course.html?section=section4">
-                  <span><span class="section-code">Section 04</span>Finite Differences &amp; Data Fitting</span>
-                  <span class="section-arrow">&rarr;</span>
-                </a>
-              </li>
-              <li>
-                <a class="section-link" href="./labs/suspension-lab/standalone.html">
-                  <span><span class="section-code">Lab 01</span>Quarter-Car Suspension Design Lab</span>
-                  <span class="section-arrow">&rarr;</span>
-                </a>
-              </li>
-            </ul>
-          </div>
-        </div>
-      </article>
+      </div>
     </section>
   </main>
 
-  <script>
-    // Placeholder auth click (replaced in Phase 3 by Neon Auth)
-    document.getElementById('signin-btn')?.addEventListener('click', () => {
-      alert('Login & Registration coming in Phase 3 (Neon Auth)!');
+  <!-- Redeem Group Code Modal -->
+  <div class="modal" id="redeem-modal">
+    <div class="modal-card">
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <strong style="font-size:1.1rem;">Redeem New Group Code</strong>
+        <button type="button" class="btn" id="redeem-close" style="padding:0.2rem 0.55rem;">✕</button>
+      </div>
+      <input id="redeem-input" type="text" placeholder="e.g. NUMERI2026" style="padding:0.6rem;border:1px solid #dadce0;border-radius:8px;text-transform:uppercase;font-family:'Roboto Mono',monospace;font-weight:700;" />
+      <div id="redeem-msg" style="font-size:0.86rem;font-weight:600;"></div>
+      <button type="button" class="btn btn-primary" id="redeem-submit">Join Cohort Group</button>
+    </div>
+  </div>
+
+  <footer class="portal-footer">
+    NumeriML • Computational Mathematics &amp; Engineering Simulation Portal
+  </footer>
+
+  <script type="module">
+    const authNav = document.getElementById('auth-nav');
+    const coursesHost = document.getElementById('courses-host');
+    const redeemModal = document.getElementById('redeem-modal');
+
+    async function initPortal() {
+      const meRes = await fetch('/api/auth/me');
+      if (!meRes.ok) return;
+      const { user, groups } = await meRes.json();
+
+      const groupLabel = groups.length > 0 ? groups.map((g) => g.registration_code).join(', ') : 'No Cohort';
+      authNav.innerHTML = `
+        <span style="font-weight:700;font-size:0.92rem;">${user.full_name}</span>
+        <span class="badge">${groupLabel}</span>
+        <button type="button" class="btn" id="open-redeem">Redeem Code</button>
+        ${user.role === 'admin' ? '<a href="./admin.html" class="btn" style="border-color:#188038;color:#188038;">Admin Dashboard</a>' : ''}
+        <button type="button" class="btn" id="logout-btn">Sign Out</button>
+      `;
+
+      document.getElementById('open-redeem').addEventListener('click', () => { redeemModal.style.display = 'flex'; });
+      document.getElementById('logout-btn').addEventListener('click', async () => {
+        await fetch('/api/auth/logout', { method: 'POST' });
+        window.location.reload();
+      });
+
+      const cRes = await fetch('/api/courses');
+      if (!cRes.ok) return;
+      const { courses } = await cRes.json();
+
+      if (courses.length === 0) {
+        coursesHost.innerHTML = `<div class="course-card"><h2>No Active Courses</h2><p style="color:#5f6368;">Redeem a cohort registration code to unlock your workshop course.</p></div>`;
+        return;
+      }
+
+      coursesHost.innerHTML = courses.map((c) => `
+        <div class="course-card">
+          <div>
+            <div style="display:flex;gap:0.4rem;margin-bottom:0.5rem;">
+              <span class="badge">${c.duration_label}</span>
+              <span class="badge" style="background:#e6f4ea;color:#188038;">${c.level_label}</span>
+            </div>
+            <h2>${c.title}</h2>
+            <p style="color:#5f6368;font-size:0.95rem;">${c.description || c.subtitle || ''}</p>
+          </div>
+          <div style="display:flex;gap:0.6rem;flex-wrap:wrap;">
+            <a href="./course-overview.html?course=${encodeURIComponent(c.id)}" class="btn btn-primary">Open Course Hub →</a>
+            <a href="./course.html?course=${encodeURIComponent(c.id)}" class="btn">Launch Presentation</a>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    document.getElementById('redeem-close').addEventListener('click', () => { redeemModal.style.display = 'none'; });
+    document.getElementById('redeem-submit').addEventListener('click', async () => {
+      const code = document.getElementById('redeem-input').value.trim().toUpperCase();
+      const msg = document.getElementById('redeem-msg');
+      const res = await fetch('/api/groups/redeem', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ registrationCode: code })
+      });
+      const data = await res.json();
+      if (!res.ok) {
+        msg.style.color = '#d93025';
+        msg.textContent = data.error || 'Failed to redeem code';
+        return;
+      }
+      msg.style.color = '#188038';
+      msg.textContent = `Joined ${data.group.name}! Reloading...`;
+      setTimeout(() => window.location.reload(), 700);
     });
 
-    // Expandable card toggle
-    (() => {
-      const card = document.getElementById('workshop-card');
-      const summary = document.getElementById('workshop-summary');
-      const toggleBtn = document.getElementById('toggle-sections');
-      const label = toggleBtn?.querySelector('span');
-
-      function setOpen(open) {
-        card.classList.toggle('is-open', open);
-        toggleBtn.setAttribute('aria-expanded', String(open));
-        if (label) label.textContent = open ? 'Hide Sections' : 'View Sections';
-      }
-
-      summary?.addEventListener('click', (e) => {
-        if (e.target.closest('a')) return; // let Start Workshop link navigate
-        setOpen(!card.classList.contains('is-open'));
-      });
-    })();
-
-    // Minimalist ambient wave + discrete sample nodes
-    (() => {
-      const canvas = document.getElementById('ambient-wave');
-      if (!canvas) return;
-      const ctx = canvas.getContext('2d');
-      const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      let w = 0, h = 0, t = 0;
-
-      function resize() {
-        const dpr = window.devicePixelRatio || 1;
-        const rect = canvas.getBoundingClientRect();
-        w = rect.width;
-        h = rect.height;
-        canvas.width = Math.round(w * dpr);
-        canvas.height = Math.round(h * dpr);
-        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      }
-
-      function yAt(nx, phase) {
-        const env = Math.sin(nx * Math.PI);
-        return h * 0.5 + Math.sin(nx * Math.PI * 4 - phase) * (h * 0.32) * env;
-      }
-
-      function draw() {
-        ctx.clearRect(0, 0, w, h);
-
-        // Baseline
-        ctx.strokeStyle = '#eceff2';
-        ctx.lineWidth = 1;
-        ctx.beginPath();
-        ctx.moveTo(0, h * 0.5);
-        ctx.lineTo(w, h * 0.5);
-        ctx.stroke();
-
-        // Subtle continuous curve
-        ctx.beginPath();
-        for (let i = 0; i <= 100; i++) {
-          const nx = i / 100;
-          const x = nx * w;
-          const y = yAt(nx, t);
-          i === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y);
-        }
-        ctx.strokeStyle = 'rgba(26, 115, 232, 0.35)';
-        ctx.lineWidth = 1.75;
-        ctx.stroke();
-
-        // Discrete grid nodes
-        const nodes = 13;
-        for (let i = 1; i < nodes; i++) {
-          const nx = i / nodes;
-          const x = nx * w;
-          const y = yAt(nx, t);
-          ctx.beginPath();
-          ctx.arc(x, y, 2.8, 0, Math.PI * 2);
-          ctx.fillStyle = '#ffffff';
-          ctx.fill();
-          ctx.strokeStyle = 'rgba(26, 115, 232, 0.65)';
-          ctx.lineWidth = 1.5;
-          ctx.stroke();
-        }
-
-        if (!reduceMotion) {
-          t += 0.012;
-          requestAnimationFrame(draw);
-        }
-      }
-
-      window.addEventListener('resize', () => { resize(); if (reduceMotion) draw(); });
-      resize();
-      draw();
-    })();
+    initPortal();
   </script>
 </body>
 </html>

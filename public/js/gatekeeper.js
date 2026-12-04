@@ -4,53 +4,15 @@
  * This is the ONLY executable script loaded directly by index.html.
  */
 
-const PASSCODE_SHA256 = 'd92a07a8d211ac259293646d8330240c444e201c179324e559edc90cbc5e127f';
-const SESSION_KEY = 'kec_workshop_unlocked';
-
-async function sha256Hex(text) {
-  const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(text));
-  return Array.from(new Uint8Array(buf)).map((b) => b.toString(16).padStart(2, '0')).join('');
-}
-
 export async function authorizeSession() {
-  if (sessionStorage.getItem(SESSION_KEY) === PASSCODE_SHA256) {
-    return { authorized: true, token: PASSCODE_SHA256 };
+  const res = await fetch('/api/auth/me');
+  if (!res.ok) {
+    const next = encodeURIComponent(window.location.pathname + window.location.search);
+    window.location.href = `/login.html?next=${next}`;
+    return { authorized: false, token: null };
   }
-
-  return new Promise((resolve) => {
-    const overlay = document.createElement('div');
-    overlay.style.cssText =
-      'position:fixed;inset:0;z-index:10000;background:#ffffff;display:grid;place-items:center;font-family:"DM Sans","Roboto",sans-serif;padding:1.5rem;';
-    overlay.innerHTML = `
-      <form id="gk-lock-form" style="width:100%;max-width:380px;background:#f8f9fa;border:1px solid #dadce0;border-radius:16px;padding:1.75rem;display:flex;flex-direction:column;gap:0.9rem;box-shadow:0 8px 24px rgba(0,0,0,0.06);">
-        <div style="font-size:0.78rem;font-weight:700;letter-spacing:0.08em;color:#1a73e8;text-transform:uppercase;">KEC Computational Mathematics</div>
-        <h2 style="margin:0;font-size:1.45rem;color:#202124;">Enter Workshop Passcode</h2>
-        <input id="gk-pass-input" type="password" placeholder="Passcode" autocomplete="current-password" required
-          style="padding:0.65rem 0.85rem;border:1px solid #dadce0;border-radius:10px;font-size:1rem;outline:none;background:#ffffff;" />
-        <div id="gk-pass-err" style="display:none;color:#d93025;font-size:0.86rem;font-weight:600;">Incorrect passcode. Please try again.</div>
-        <button type="submit" style="padding:0.65rem 1rem;border:none;border-radius:10px;background:#1a73e8;color:#ffffff;font-size:1rem;font-weight:700;cursor:pointer;">Unlock Presentation</button>
-      </form>
-    `;
-    document.body.appendChild(overlay);
-
-    const input = overlay.querySelector('#gk-pass-input');
-    const errEl = overlay.querySelector('#gk-pass-err');
-    input.focus();
-
-    overlay.querySelector('#gk-lock-form').addEventListener('submit', async (e) => {
-      e.preventDefault();
-      const hash = await sha256Hex(input.value);
-      if (hash === PASSCODE_SHA256) {
-        sessionStorage.setItem(SESSION_KEY, hash);
-        overlay.remove();
-        resolve({ authorized: true, token: hash });
-      } else {
-        errEl.style.display = 'block';
-        input.value = '';
-        input.focus();
-      }
-    });
-  });
+  const data = await res.json();
+  return { authorized: true, user: data.user };
 }
 
 export async function loadModule(path) {
@@ -121,17 +83,47 @@ async function bootstrap() {
     return;
   }
 
+  const params = new URLSearchParams(window.location.search);
+  const courseId = params.get('course') || 'math-modeling-01';
+  const exitLink = document.getElementById('exit-hub-link');
+  if (exitLink) exitLink.href = `./course-overview.html?course=${encodeURIComponent(courseId)}`;
+
+  window.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && !['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement?.tagName)) {
+      window.location.href = `./course-overview.html?course=${encodeURIComponent(courseId)}`;
+    }
+  });
+
   let registry = [];
   try {
-    const regEl = document.getElementById('section-registry');
-    registry = regEl ? JSON.parse(regEl.textContent) : [];
+    const cRes = await fetch(`/api/courses/${encodeURIComponent(courseId)}`);
+    if (cRes.ok) {
+      const cData = await cRes.json();
+      registry = (cData.modules || [])
+        .filter((m) => Boolean(m.fragment_path))
+        .map((m) => ({
+          id: m.id,
+          type: m.module_type,
+          label: `${m.code_label}: ${m.title}`,
+          path: m.fragment_path,
+          css: m.css_path || undefined
+        }));
+    }
   } catch (err) {
-    console.error('Failed to parse #section-registry:', err);
-    showWarningToast('Failed to parse section registry.');
-    return;
+    console.warn('Falling back to static #section-registry:', err);
   }
 
-  const params = new URLSearchParams(window.location.search);
+  if (registry.length === 0) {
+    try {
+      const regEl = document.getElementById('section-registry');
+      registry = regEl ? JSON.parse(regEl.textContent) : [];
+    } catch (err) {
+      console.error('Failed to parse #section-registry:', err);
+      showWarningToast('Failed to parse section registry.');
+      return;
+    }
+  }
+
   const sectionFilter = params.get('section');
   const targets = sectionFilter
     ? registry.filter((s) => s.id === sectionFilter)

@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Dashboard — NumeriML</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@500;700&family=Roboto+Mono:wght@400;500;700&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./css/config.css" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { background: #f8f9fa; color: #202124; font-family: var(--font-body, 'Roboto', sans-serif); line-height: 1.5; }
+    .top-nav { background: #ffffff; border-bottom: 1px solid #dadce0; padding: 0.85rem 2rem; display: flex; justify-content: space-between; align-items: center; }
+    .brand { font-family: var(--font-display, 'DM Sans', sans-serif); font-weight: 700; font-size: 1.3rem; color: #202124; text-decoration: none; }
+    .container { max-width: 1200px; margin: 0 auto; padding: 1.5rem; display: flex; flex-direction: column; gap: 1.25rem; }
+    .tabs { display: flex; gap: 0.5rem; flex-wrap: wrap; }
+    .tab-btn { padding: 0.55rem 1.1rem; border-radius: 8px; border: 1px solid #dadce0; background: #ffffff; font-family: var(--font-display, sans-serif); font-weight: 700; cursor: pointer; }
+    .tab-btn.active { background: #1a73e8; border-color: #1a73e8; color: #ffffff; }
+    .card { background: #ffffff; border: 1px solid #dadce0; border-radius: 14px; padding: 1.25rem 1.5rem; }
+    .btn { padding: 0.45rem 0.9rem; border-radius: 8px; border: 1px solid #dadce0; background: #ffffff; font-weight: 700; cursor: pointer; }
+    .btn-primary { background: #1a73e8; border-color: #1a73e8; color: #ffffff; }
+    input, select { padding: 0.48rem 0.7rem; border: 1px solid #dadce0; border-radius: 8px; font-size: 0.9rem; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
+    th, td { text-align: left; padding: 0.55rem 0.65rem; border-bottom: 1px solid #e8eaed; }
+    th { font-size: 0.76rem; text-transform: uppercase; color: #5f6368; }
+    .panel { display: none; }
+    .panel.active { display: block; }
+  </style>
+</head>
+<body>
+  <header class="top-nav">
+    <a href="./" class="brand">NumeriML Admin Dashboard</a>
+    <a href="./" class="btn" style="text-decoration:none;color:#202124;">← Back to Portal</a>
+  </header>
+
+  <main class="container">
+    <div class="tabs">
+      <button type="button" class="tab-btn active" data-tab="groups">1. Cohort Groups &amp; Codes</button>
+      <button type="button" class="tab-btn" data-tab="modules">2. Courses &amp; Modules</button>
+      <button type="button" class="tab-btn" data-tab="students">3. Registered Students</button>
+      <button type="button" class="tab-btn" data-tab="reviews">4. Leaderboards &amp; Reviews</button>
+    </div>
+
+    <!-- TAB 1: GROUPS -->
+    <section class="card panel active" id="panel-groups">
+      <h2 style="margin-bottom:0.85rem;">Create Cohort Group</h2>
+      <div style="display:flex;gap:0.6rem;flex-wrap:wrap;margin-bottom:1.25rem;">
+        <input id="g-name" placeholder="Group Name (e.g. Batch B)" />
+        <input id="g-code" placeholder="Code (e.g. KEC2026)" style="text-transform:uppercase;font-family:monospace;" />
+        <input id="g-seats" type="number" placeholder="Max Seats (optional)" style="width:160px;" />
+        <button type="button" class="btn btn-primary" id="g-create">Create Group</button>
+      </div>
+      <table>
+        <thead><tr><th>Name</th><th>Code</th><th>Seats</th><th>Status</th><th>Action</th></tr></thead>
+        <tbody id="g-tbody"></tbody>
+      </table>
+    </section>
+
+    <!-- TAB 2: COURSES & MODULES -->
+    <section class="card panel" id="panel-modules">
+      <h2 style="margin-bottom:0.85rem;">Add Section / Lab Module</h2>
+      <div style="display:flex;gap:0.5rem;flex-wrap:wrap;margin-bottom:1.25rem;">
+        <input id="m-id" placeholder="Module ID (e.g. lab-2)" />
+        <input id="m-code" placeholder="Label (e.g. Lab 02)" />
+        <input id="m-title" placeholder="Title" />
+        <select id="m-type"><option value="section">section</option><option value="lab">lab</option></select>
+        <label style="display:flex;align-items:center;gap:0.3rem;font-size:0.86rem;"><input type="checkbox" id="m-rev" /> Requires Review</label>
+        <button type="button" class="btn btn-primary" id="m-create">Add Module</button>
+      </div>
+      <table>
+        <thead><tr><th>ID</th><th>Label</th><th>Title</th><th>Type</th><th>Visible</th><th>Requires Review</th></tr></thead>
+        <tbody id="m-tbody"></tbody>
+      </table>
+    </section>
+
+    <!-- TAB 3: STUDENTS -->
+    <section class="card panel" id="panel-students">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.6rem;margin-bottom:1rem;">
+        <input id="s-search" placeholder="Search name, email, username, discipline..." style="min-width:280px;" />
+        <button type="button" class="btn btn-primary" id="s-csv">Export CSV</button>
+      </div>
+      <div style="overflow-x:auto;">
+        <table>
+          <thead><tr><th>Name</th><th>Username</th><th>College Email</th><th>Program / Discipline</th><th>Years</th><th>Cohorts</th></tr></thead>
+          <tbody id="s-tbody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- TAB 4: LEADERBOARDS & REVIEWS -->
+    <section class="card panel" id="panel-reviews">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1rem;">
+        <h2>Course Reviews &amp; Leaderboard Moderation</h2>
+        <button type="button" class="btn" id="r-clear-lb" style="border-color:#d93025;color:#d93025;">Clear All Course Leaderboards</button>
+      </div>
+      <div id="r-summary" style="margin-bottom:0.85rem;font-weight:700;color:#1a73e8;"></div>
+      <table>
+        <thead><tr><th>Student</th><th>Rating</th><th>Feedback</th><th>Date</th></tr></thead>
+        <tbody id="r-tbody"></tbody>
+      </table>
+    </section>
+  </main>
+
+  <script type="module">
+    let allStudents = [];
+
+    document.querySelectorAll('.tab-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.tab-btn').forEach((b) => b.classList.toggle('active', b === btn));
+        document.querySelectorAll('.panel').forEach((p) => p.classList.toggle('active', p.id === `panel-${btn.dataset.tab}`));
+      });
+    });
+
+    async function loadGroups() {
+      const res = await fetch('/api/admin/groups');
+      if (res.status === 401 || res.status === 403) { window.location.href = './login.html?next=/admin.html'; return; }
+      const { groups } = await res.json();
+      document.getElementById('g-tbody').innerHTML = groups.map((g) => `
+        <tr>
+          <td><strong>${g.name}</strong></td>
+          <td style="font-family:monospace;font-weight:700;">${g.registration_code}</td>
+          <td>${g.seat_count}${g.max_seats ? ' / ' + g.max_seats : ''}</td>
+          <td>${g.is_active ? 'Active' : 'Inactive'}</td>
+          <td>
+            <button type="button" class="btn g-toggle" data-id="${g.id}" data-active="${g.is_active}">${g.is_active ? 'Deactivate' : 'Activate'}</button>
+          </td>
+        </tr>
+      `).join('');
+      document.querySelectorAll('.g-toggle').forEach((b) => {
+        b.addEventListener('click', async () => {
+          await fetch(`/api/admin/groups/${b.dataset.id}`, {
+            method: 'PATCH',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ isActive: b.dataset.active !== 'true' })
+          });
+          loadGroups();
+        });
+      });
+    }
+
+    async function loadModules() {
+      const res = await fetch('/api/admin/courses');
+      const { modules } = await res.json();
+      document.getElementById('m-tbody').innerHTML = modules.map((m) => `
+        <tr>
+          <td style="font-family:monospace;">${m.id}</td>
+          <td>${m.code_label}</td>
+          <td>${m.title}</td>
+          <td>${m.module_type}</td>
+          <td><input type="checkbox" class="m-vis" data-id="${m.id}" ${m.is_visible ? 'checked' : ''} /></td>
+          <td><input type="checkbox" class="m-req" data-id="${m.id}" ${m.requires_review ? 'checked' : ''} /></td>
+        </tr>
+      `).join('');
+      document.querySelectorAll('.m-vis').forEach((cb) => {
+        cb.addEventListener('change', async () => {
+          await fetch(`/api/admin/modules/${cb.dataset.id}`, {
+            method: 'PATCH', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ isVisible: cb.checked })
+          });
+        });
+      });
+      document.querySelectorAll('.m-req').forEach((cb) => {
+        cb.addEventListener('change', async () => {
+          await fetch(`/api/admin/modules/${cb.dataset.id}`, {
+            method: 'PATCH', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ requiresReview: cb.checked })
+          });
+        });
+      });
+    }
+
+    function renderStudents(list) {
+      document.getElementById('s-tbody').innerHTML = list.map((s) => `
+        <tr>
+          <td><strong>${s.full_name}</strong></td>
+          <td style="font-family:monospace;">@${s.username_display}</td>
+          <td>${s.college_email}</td>
+          <td>${s.program} • ${s.discipline}</td>
+          <td>${s.enrollment_year}–${s.graduation_year}</td>
+          <td style="font-family:monospace;">${s.group_codes || '—'}</td>
+        </tr>
+      `).join('');
+    }
+
+    async function loadStudents() {
+      const res = await fetch('/api/admin/students');
+      const { students } = await res.json();
+      allStudents = students;
+      renderStudents(allStudents);
+    }
+
+    async function loadReviews() {
+      const res = await fetch('/api/admin/reviews');
+      const { reviews } = await res.json();
+      const avg = reviews.length ? (reviews.reduce((a, r) => a + r.rating, 0) / reviews.length).toFixed(2) : '0.00';
+      document.getElementById('r-summary').textContent = `Total Reviews: ${reviews.length} • Average Rating: ★ ${avg} / 5`;
+      document.getElementById('r-tbody').innerHTML = reviews.map((r) => `
+        <tr>
+          <td><strong>${r.full_name}</strong> (@${r.username_display})</td>
+          <td>${'★'.repeat(r.rating)}</td>
+          <td>${r.feedback}</td>
+          <td>${new Date(r.created_at).toLocaleString()}</td>
+        </tr>
+      `).join('');
+    }
+
+    document.getElementById('g-create').addEventListener('click', async () => {
+      const name = document.getElementById('g-name').value.trim();
+      const registrationCode = document.getElementById('g-code').value.trim().toUpperCase();
+      const maxSeats = document.getElementById('g-seats').value;
+      if (!name || !registrationCode) return;
+      await fetch('/api/admin/groups', {
+        method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ name, registrationCode, maxSeats: maxSeats || null })
+      });
+      loadGroups();
+    });
+
+    document.getElementById('m-create').addEventListener('click', async () => {
+      const id = document.getElementById('m-id').value.trim();
+      const codeLabel = document.getElementById('m-code').value.trim();
+      const title = document.getElementById('m-title').value.trim();
+      const moduleType = document.getElementById('m-type').value;
+      const requiresReview = document.getElementById('m-rev').checked;
+      if (!id || !codeLabel || !title) return;
+      await fetch('/api/admin/modules', {
+        method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ id, codeLabel, title, moduleType, requiresReview })
+      });
+      loadModules();
+    });
+
+    document.getElementById('s-search').addEventListener('input', (e) => {
+      const q = e.target.value.toLowerCase();
+      renderStudents(allStudents.filter((s) =>
+        `${s.full_name} ${s.username_display} ${s.college_email} ${s.discipline} ${s.program}`.toLowerCase().includes(q)
+      ));
+    });
+
+    document.getElementById('s-csv').addEventListener('click', () => {
+      const cols = ['full_name', 'username_display', 'college_email', 'personal_email', 'contact_phone', 'program', 'discipline', 'enrollment_year', 'graduation_year', 'group_codes'];
+      const csv = [cols.join(','), ...allStudents.map((s) => cols.map((c) => `"${String(s[c] ?? '').replace(/"/g, '""')}"`).join(','))].join('\n');
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv' }));
+      a.download = 'numeriml-students.csv';
+      a.click();
+    });
+
+    document.getElementById('r-clear-lb').addEventListener('click', async () => {
+      if (!confirm('Clear ALL leaderboards for math-modeling-01?')) return;
+      await fetch('/api/admin/leaderboards?courseId=math-modeling-01', { method: 'DELETE' });
+      alert('Leaderboards cleared.');
+    });
+
+    loadGroups();
+    loadModules();
+    loadStudents();
+    loadReviews();
+  </script>
+</body>
+</html>

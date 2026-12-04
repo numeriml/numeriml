@@ -42,15 +42,42 @@
 <body>
   <header class="course-header">
     <span>Mathematical Modeling Course • Lab 01: Quarter-Car Suspension</span>
-    <span style="font-size:0.82rem;color:#5f6368;font-weight:500;">Standalone Course Mode</span>
+    <a id="back-hub-link" href="../../course-overview.html?course=math-modeling-01" style="font-size:0.86rem;color:#1a73e8;text-decoration:none;font-weight:700;">← Back to Course Hub</a>
   </header>
   <main class="course-main" id="standalone-lab-root"></main>
   <script type="module">
     import { mount } from './suspension-lab.js';
+    const params = new URLSearchParams(window.location.search);
+    const courseId = params.get('course') || 'math-modeling-01';
+    const labId = params.get('lab') || 'lab-suspension';
+    document.getElementById('back-hub-link').href = `../../course-overview.html?course=${encodeURIComponent(courseId)}`;
+
     const host = document.getElementById('standalone-lab-root');
     mount(host, {
-      onComplete: (report) => {
-        console.log('[Course Lab Report]', JSON.stringify(report, null, 2));
+      onComplete: async (report) => {
+        try {
+          const res = await fetch('/api/labs/submit', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              courseId,
+              labId,
+              score: report.score,
+              passed: report.passed,
+              totalBenchmarks: report.total,
+              metrics: { ...report.params, solver: report.solver, dt: report.dt }
+            })
+          });
+          if (res.ok) {
+            const toast = document.createElement('div');
+            toast.style.cssText = 'position:fixed;bottom:20px;right:20px;z-index:9999;background:#e6f4ea;color:#137333;border:1px solid #a8dab5;padding:10px 16px;border-radius:10px;font-weight:700;box-shadow:0 4px 12px rgba(0,0,0,0.12);';
+            toast.textContent = 'Score uploaded to Leaderboard!';
+            document.body.appendChild(toast);
+            setTimeout(() => toast.remove(), 3000);
+          }
+        } catch (err) {
+          console.error('Leaderboard upload failed:', err);
+        }
       }
     });
   </script>
