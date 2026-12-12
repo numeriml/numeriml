@@ -168,12 +168,14 @@ async function bootstrap() {
   const { initDeck } = await loadModule('./deck-controller.js');
   initDeck({ loadModule, manifest: loadedManifest });
 
-  if (params.get('dev') === '1') {
+  const isAdmin = session?.user?.role === 'admin';
+
+  if (isAdmin && params.get('dev') === '1') {
     enableDevTools();
   }
 
   window.addEventListener('keydown', (e) => {
-    if ((e.ctrlKey || e.metaKey) && e.shiftKey && e.key.toLowerCase() === 'd') {
+    if (isAdmin && (e.ctrlKey || e.metaKey) && e.shiftKey && e.key.toLowerCase() === 'd') {
       e.preventDefault();
       enableDevTools();
     }

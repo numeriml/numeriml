@@ -324,3 +324,57 @@ input[type="range"] {
     min-height: 220px;
   }
 }
+
+/* === MOBILE RESPONSIVE LAYOUT (<= 900px) === */
+@media (max-width: 900px) {
+  :root {
+    --fs-title: 1.6rem;
+    --fs-subtitle: 1.15rem;
+    --fs-main: 1rem;
+    --fs-notes: 0.9rem;
+    --eq-scale: 1.05;
+  }
+
+  .slide {
+    height: auto;
+    min-height: 100dvh;
+    overflow-y: auto;
+    padding: 1.25rem 1rem 4.75rem !important;
+  }
+
+  .section-num-bg {
+    font-size: 5rem;
+  }
+
+  .section-cover-inner {
+    padding: 2rem 1rem;
+  }
+
+  .grid-50-50,
+  .grid-45-55,
+  .grid-48-52,
+  .grid-52-48,
+  .grid-55-45 {
+    grid-template-columns: 1fr !important;
+  }
+
+  .canvas-wrap {
+    min-height: 240px;
+    height: 260px;
+  }
+
+  .equation-stage {
+    overflow-x: auto;
+    padding: 0.5rem 0.75rem;
+  }
+
+  .deck-nav {
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    padding: 0.45rem 0.75rem;
+  }
+
+  .deck-nav > div:last-child {
+    display: none;
+  }
+}

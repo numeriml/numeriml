@@ -5,7 +5,8 @@
   "type": "module",
   "scripts": {
     "dev": "wrangler dev",
-    "deploy": "wrangler deploy",
+    "build": "node scripts/build.mjs",
+    "deploy": "npm run build && wrangler deploy",
     "db:push": "node db/push.js"
   },
   "dependencies": {
@@ -13,6 +14,7 @@
   },
   "devDependencies": {
     "@neon/config": "^1.14.17",
+    "esbuild": "^0.28.2",
     "wrangler": "^4.171.0"
   }
 }

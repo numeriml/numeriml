@@ -4,6 +4,7 @@ node_modules/
 .env.local
 .env.*
 .wrangler/
+dist/
 .DS_Store
 .neon
 .env.local
